@@ -1,0 +1,883 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,booktabs}
+\usepackage{enumitem}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,bookmarks=false,hypertexnames=false]{hyperref}
+\raggedbottom
+
+\setlist[enumerate]{leftmargin=2.2em,itemsep=2pt,topsep=4pt}
+\setlist[itemize]{leftmargin=1.8em,itemsep=2pt,topsep=4pt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Rotationally Averaged Center of Gravity of Parallel Convex Bodies]{Quadrupole-Dipole Asymptotics and Sign Reversal of the\\Rotationally Averaged Center of Gravity of Parallel Convex Bodies}
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+\subjclass[2020]{Primary 70C20, 52A20; Secondary 28C10, 31B10, 52A39, 70M20}
+\keywords{Center of gravity, center of mass, Newtonian potential, parallel convex body, Steiner formula, Steiner point, quadrupole tensor, Haar measure on SO(3)}
+
+\begin{document}
+
+\begin{abstract}
+Let $K \subset \mathbb{R}^3$ be a convex body carrying an integrable nonnegative mass density $\rho_K$ of positive mass $M_K = \int_K \rho_K(x)\,dx$ and center of mass $C_{MK} = M_K^{-1} \int_K \rho_K(x) x\,dx$. Uniformly coating $\partial K$ to thickness $r > 0$ with material of constant density $\rho_p > 0$ produces the parallel convex body $G = K \cup ((\partial K \oplus B_r) \setminus K) = K \oplus B_r$ with combined density $\rho_G$, mass $M_G > M_K$, and center of mass $C_{MG}$. Placed in the exterior Newtonian gravitational field $\mathbf{g}(x) = -(G_N M_{\mathrm{ext}}/\|x - r_0\|^3)(x - r_0)$ of a point mass $M_{\mathrm{ext}} > 0$ at $r_0 \in \mathbb{R}^3$ with $D = \|C_{MK} - r_0\| > \sup_{x \in G} \|x - C_{MK}\|$, each orientation $g \in \mathrm{SO}(3)$ of $G$ about the original center of mass $C_{MK}$ determines a unique effective center of gravity $\mathbf{C}_G(g) \in \mathbb{R}^3 \setminus \{r_0\}$ satisfying $\mathbf{F}_G(g) = M_G \mathbf{g}(\mathbf{C}_G(g))$. We determine whether the normalized $\mathrm{SO}(3)$ Haar average $\langle \mathbf{C}_G \rangle = \int_{\mathrm{SO}(3)} \mathbf{C}_G(g)\,d\mu(g)$ coincides with $C_{MK}$, and obtain the exact displacement of $\langle \mathbf{C}_G \rangle$ from both $C_{MK}$ and $C_{MG}$.
+
+First, we show that although the Haar-averaged force satisfies $\int_{\mathrm{SO}(3)} \mathbf{F}(g)\,d\mu(g) = M \mathbf{g}(c)$ for every compactly supported integrable nonnegative density $\rho$ of positive mass $M$ rotated about any pivot $c$ (with $D = \|c - r_0\|$ exceeding the support radius about $c$), the nonlinearity of $\mathbf{g}^{-1}$ breaks invariance of the position average $\langle \mathbf{C} \rangle$. Writing $\mathbf{e} = D^{-1}(c - r_0)$, we establish the coupling-independent radial decomposition $\langle \mathbf{C} \rangle - c = \Delta(\rho, c, r_0)\mathbf{e}$ together with the universal quadrupole-dipole asymptotic
+
+\[
+\Delta(\rho, c, r_0) = \frac{c_3(\rho, c)}{D^3} + O\left(\frac{R^5}{D^4}\right), \qquad
+c_3(\rho, c) = -\frac{3}{80}\|Q_c\|_F^2 + \frac{3}{20}\,p^{\mathsf{T}} Q_c p,
+\]
+
+where $p = C_M(\rho) - c$ and $(Q_c)_{ij} = M^{-1}\int_{\mathbb{R}^3} (3 z_i z_j - \|z\|^2 \delta_{ij})\rho(x)\,dx$ ($z = x - C_M(\rho)$) is the mass-normalized central traceless quadrupole tensor, proving exact cancellation of all $D^0$, $D^{-1}$, and $D^{-2}$ terms as well as of the hexadecapole and dipole-octupole terms at order $D^{-3}$. Second, when $c = C_M(\rho)$, $c_3(\rho, C_M) = -(3/80)\|Q_c\|_F^2 \le 0$ is universally nonpositive, while strict outward repulsion $c_3(\rho, c) > 0$ requires the sharp dipole-over-quadrupole threshold $\|p\|^4 > (3/32)\|Q_c\|_F^2$.
+
+Third, for every ball $K = B(a_0, R_0)$ whose substrate density is symmetric about an eccentric center $c_0 \ne a_0$ ($a = \|a_0 - c_0\| > 0$) -- and even after adding a mass-zero zero-exterior-field concentric perturbation yielding $\rho_K \ge 1$ everywhere on $K$ -- the unpainted body satisfies $\mathbf{C}_K(g) = \langle \mathbf{C}_K \rangle = C_{MK} = c_0$ identically for all exterior $r_0$, whereas for every $r > 0$ and $\rho_p > 0$ with paint-mass fraction $\lambda = M_p/(M_K + M_p) \in (0, 1)$,
+
+\[
+\Delta(\rho_G, c_0, r_0) = \frac{3}{40}\lambda^2(1 - \lambda)(7\lambda - 3)\frac{a^4}{D^3}
++ \frac{1}{280}\lambda^2(1 - \lambda)(539\lambda^3 - 1162\lambda^2 + 735\lambda - 120)\frac{a^6}{D^5}
++ O\left(\frac{a^7}{D^6}\right).
+\]
+
+This reveals a sharp attraction-to-repulsion phase transition at $\lambda_* = 3/7$, achieved at the unique coat thickness $r_* = (R_0^3 + 9 M_K/(16\pi\rho_p))^{1/3} - R_0$: thin coats ($r < r_*$) shift $\langle \mathbf{C}_G \rangle$ toward the source, thick coats ($r > r_*$) shift $\langle \mathbf{C}_G \rangle$ away from the source, and at the critical coat $r = r_*$ where $c_3 = 0$, $c_5(3/7) = 108/12005 > 0$ produces a strictly positive $O(D^{-5})$ outward shift, leaving zero exceptional pairs $(r, \rho_p)$ and resolving the invariance question in the negative. Finally, for the uniform unit hemisphere $K_{\mathrm{hemi}}$ coated at matching density $\rho_0 > 0$, we compute the exact Steiner polynomials, monotone centroid drift from $(3/8)e_2$ to the Steiner point $(1/4)e_2$, and strict inward shift $c_3(\rho_{G_r}, C_{MK}) < -729/163840 = c_3(\rho_K, C_{MK}) < 0$ for all $r > 0$, with quadratic thick-coat growth $c_3(\rho_{G_r}, C_{MK})/r^2 \to -81\pi^2/163840$. All results and proofs are machine-verified from first principles.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Formulation of the problem}
+
+In October 2026, Peter El Ghazal \cite{ElGhazal2026} posed a problem at the interface of three-dimensional convex geometry and Newtonian potential theory (following an earlier September 2026 cross-post on Mathematics Stack Exchange \cite{ElGhazal2026}, where preliminary remarks by Peter El Ghazal, David K, and Eric Towers clarified gravitational-constant notation and compactness assumptions, and David K noted that spherical-smearing intuition is non-obvious in a point-mass field, without settling invariance or computing asymptotics). Let $K \subset \mathbb{R}^3$ be a rigid convex body -- a compact convex set with nonempty interior -- carrying an integrable nonnegative mass density $\rho_K : \mathbb{R}^3 \to [0, \infty)$ vanishing outside $K$, with positive total mass and center of mass
+\begin{equation}\tag{1}
+M_K = \int_{\mathbb{R}^3} \rho_K(x)\,dx > 0, \qquad
+C_{MK} = \frac{1}{M_K} \int_{\mathbb{R}^3} \rho_K(x) x\,dx.
+\end{equation}
+
+Suppose the outer boundary $\partial K$ is uniformly spray painted to a thickness $r > 0$ using a material of constant density $\rho_p > 0$, and the paint dries to form the rigid composite body
+\begin{equation}\tag{2}
+G = K \cup \bigl((\partial K \oplus B_r) \cap (\mathbb{R}^3 \setminus K)\bigr), \qquad
+\rho_G(x) = \mathbf{1}_K(x)\rho_K(x) + \rho_p\,\mathbf{1}_{G \setminus K}(x),
+\end{equation}
+
+where $A \oplus B = \{y + z : y \in A,\, z \in B\}$ is Minkowski addition \cite{BonnesenFenchel1934,Schneider2014} and $B_r = B(0, r) = \{z \in \mathbb{R}^3 : \|z\| \le r\}$ is the closed Euclidean ball of radius $r$. The composite body $G$ has total mass $M_G = \int_{\mathbb{R}^3} \rho_G(x)\,dx$ and center of mass $C_{MG} = M_G^{-1} \int_{\mathbb{R}^3} \rho_G(x) x\,dx$, which in general differs from $C_{MK}$ whenever the paint shell $G \setminus K$ has geometric centroid distinct from $C_{MK}$.
+
+In Newtonian gravitation \cite{Kellogg1967}, the potential $V(x) = -G_N \int_{\mathbb{R}^3} \rho_{\mathrm{ext}}(y)\|x - y\|^{-1}\,dy$ of a point mass $M_{\mathrm{ext}} > 0$ (or, by Newton's shell theorem, any spherically symmetric source of total mass $M_{\mathrm{ext}}$) located at $r_0 \in \mathbb{R}^3$ with coupling constant $G_N > 0$ induces the inverse-square gravitational field
+\begin{equation}\tag{3}
+\mathbf{g}(x) = -\frac{G_N M_{\mathrm{ext}}}{\|x - r_0\|^3}(x - r_0), \qquad x \in \mathbb{R}^3 \setminus \{r_0\}.
+\end{equation}
+
+This point-mass field is the canonical non-uniform Newtonian field in which the classical distinction between center of mass and effective center of gravity arises \cite{Edge1985,FerenceWeinberg1938,Synge1935}, and in which $\mathbf{g} : \mathbb{R}^3 \setminus \{r_0\} \to \mathbb{R}^3 \setminus \{0\}$ is a bijection so that the effective center of gravity is uniquely defined. (In a constant field $\mathbf{g}(x) \equiv \mathbf{g}_0 \ne 0$, the equation $\mathbf{F} = M \mathbf{g}(\mathbf{C}_G)$ leaves $\mathbf{C}_G$ completely undetermined because every point of $\mathbb{R}^3$ satisfies it, whereas a torque balance fixes the center of mass trivially for every orientation without averaging.)
+
+For a rigid body of integrable nonnegative density $\rho : \mathbb{R}^3 \to [0, \infty)$ and positive mass $M = \int_{\mathbb{R}^3} \rho(x)\,dx$, rotating $\rho$ by $g \in \mathrm{SO}(3)$ about a fixed pivot $c \in \mathbb{R}^3$ produces the rotated density profile and total gravitational force
+\begin{equation}\tag{4}
+\rho^{(g, c)}(x) = \rho\bigl(g^{-1}(x - c) + c\bigr), \qquad
+\mathbf{F}_\rho(g; c, r_0) = \int_{\mathbb{R}^3} \rho^{(g, c)}(x)\,\mathbf{g}(x)\,dx.
+\end{equation}
+
+The \emph{effective center of gravity} $\mathbf{C}_\rho(g; c, r_0) \in \mathbb{R}^3 \setminus \{r_0\}$ in orientation $g$ is the unique point where placing the entire mass $M$ reproduces the exact gravitational force vector:
+\begin{equation}\tag{5}
+\mathbf{F}_\rho(g; c, r_0) = M\,\mathbf{g}\bigl(\mathbf{C}_\rho(g; c, r_0)\bigr).
+\end{equation}
+
+Let $\mu$ denote the unique normalized Haar probability measure on the compact Lie group $\mathrm{SO}(3)$ \cite{Mattila1995}. The \emph{rotationally averaged effective center of gravity} of $\rho$ about the pivot $c$ is the Bochner integral
+\begin{equation}\tag{6}
+\langle \mathbf{C}_\rho \rangle_{c, r_0} = \int_{\mathrm{SO}(3)} \mathbf{C}_\rho(g; c, r_0)\,d\mu(g).
+\end{equation}
+
+Setting $\mathbf{C}_G(g) = \mathbf{C}_{\rho_G}(g; C_{MK}, r_0)$ and $\langle \mathbf{C}_G \rangle = \langle \mathbf{C}_{\rho_G} \rangle_{C_{MK}, r_0}$ (so the painted body $G$ is rotated about the \emph{original} center of mass $C_{MK}$ rather than $C_{MG}$), Peter El Ghazal \cite{ElGhazal2026} asked:
+\begin{enumerate}
+\item Does $\langle \mathbf{C}_G \rangle = C_{MK}$ always hold after uniform spray painting of thickness $r > 0$ and uniform paint density $\rho_p > 0$, assuming the unpainted body satisfies $\langle \mathbf{C}_K \rangle = C_{MK}$ in the exterior field (3).
+\item When $\langle \mathbf{C}_G \rangle \ne C_{MK}$, what are the exact distances $\|\langle \mathbf{C}_G \rangle - C_{MK}\|$ and $\|\langle \mathbf{C}_G \rangle - C_{MG}\|$.
+\end{enumerate}
+
+\subsection{Force averaging versus position averaging}
+
+The physical subtlety underlying the problem is the non-commutativity of $\mathrm{SO}(3)$ Haar integration with the nonlinear inverse field map
+\begin{equation}\tag{7}
+\mathbf{g}^{-1}(w) = r_0 - \frac{\sqrt{G_N M_{\mathrm{ext}}}}{\|w\|^{3/2}}\,w, \qquad w \in \mathbb{R}^3 \setminus \{0\}.
+\end{equation}
+
+Suppose $\rho$ vanishes outside $B(c, R)$ and the external point mass sits at distance $D = \|c - r_0\| > R$ from the pivot $c$. By Fubini's theorem and the exterior $\mathrm{SO}(3)$ Newton shell theorem (Theorem 2.2), averaging the \emph{force} over all rotations about $c$ smears every orbital sphere around $c$ into a concentrated point mass at $c$, regardless of whether $c$ coincides with $C_M(\rho)$:
+\begin{equation}\tag{8}
+\mathbf{g}^{-1}\left(\frac{1}{M}\int_{\mathrm{SO}(3)} \mathbf{F}_\rho(g; c, r_0)\,d\mu(g)\right)
+= \mathbf{g}^{-1}\bigl(\mathbf{g}(c)\bigr) = c.
+\end{equation}
+
+In particular, the center of gravity of the \emph{averaged force} of the painted body $G$ rotated about $C_{MK}$ remains exactly at $C_{MK}$ for every convex body $K$, every substrate density $\rho_K$, every coat thickness $r > 0$, and every paint density $\rho_p > 0$ (provided $D > \sup_{x \in G} \|x - C_{MK}\|$).
+
+By contrast, the rotationally averaged effective center of gravity (6) is the \emph{average of the inverted positions},
+\begin{equation}\tag{9}
+\langle \mathbf{C}_\rho \rangle_{c, r_0}
+= \int_{\mathrm{SO}(3)} \mathbf{g}^{-1}\left(\frac{1}{M}\mathbf{F}_\rho(g; c, r_0)\right) d\mu(g).
+\end{equation}
+
+Because $w \mapsto \|w\|^{-3/2} w$ is nonlinear on $\mathbb{R}^3 \setminus \{0\}$, orientation-dependent tidal fluctuations in $\mathbf{F}_\rho(g; c, r_0)$ survive the Haar average through quadratic self-couplings even though every linear multipole fluctuation integrates to zero. Remarkably, two distinct phenomena emerge from (9):
+\begin{itemize}
+\item Even for an \emph{unpainted} body $K$ rotated about its own center of mass $c = C_{MK}$ (so the dipole offset $p = C_M - c$ vanishes), $\langle \mathbf{C}_K \rangle$ already shifts strictly \emph{toward} the attracting source $r_0$ at order $O(D^{-3})$ whenever the central traceless quadrupole tensor $Q_c(\rho_K)$ is nonzero, with radial displacement $-(3/80)\|Q_c(\rho_K)\|_F^2 D^{-3} + O(D^{-4})$. For instance, the uniform unit hemisphere satisfies $c_3(\rho_K, C_{MK}) = -729/163840$. Conversely, when $\rho_K$ is $\mathrm{SO}(3)$-symmetric about $C_{MK}$ -- or differs from such a radial core by a mass-zero concentric shell difference inside $K$ -- one has $\mathbf{C}_K(g) = C_{MK}$ for every $g \in \mathrm{SO}(3)$ and hence $\langle \mathbf{C}_K \rangle = C_{MK}$ identically at every exterior distance $D$.
+\item When $G$ is obtained by spray painting $K$ and rotated about $c = C_{MK}$, the center-of-mass offset $p = C_{MG} - C_{MK}$ produces no $O(1)$, $O(D^{-1})$, or $O(D^{-2})$ shift at all (all three orders cancel identically under $\mathrm{SO}(3)$ averaging), yet enters at order $O(D^{-3})$ through a competing \emph{dipole-quadrupole coupling} $+(3/20) p^{\mathsf{T}} Q_c(\rho_G) p$. When $p$ aligns with a prolate axis of $Q_c(\rho_G)$ and exceeds the sharp threshold $\|p\|^4 > (3/32)\|Q_c(\rho_G)\|_F^2$, this coupling overcomes the universal quadrupole attraction $-(3/80)\|Q_c(\rho_G)\|_F^2$ and reverses the direction of the shift, pushing $\langle \mathbf{C}_G \rangle$ strictly \emph{away} from the attracting mass $r_0$.
+\end{itemize}
+
+\subsection{Summary of main results}
+
+Let $\mathbf{e} = D^{-1}(c - r_0)$ denote the outward unit vector pointing from the external source $r_0$ toward the pivot $c$, where $D = \|c - r_0\| > 0$. By rescaling invariance of (5) and (7), $\mathbf{C}_\rho(g; c, r_0)$ and $\langle \mathbf{C}_\rho \rangle_{c, r_0}$ are completely independent of $G_N > 0$ and $M_{\mathrm{ext}} > 0$, and axial $\mathrm{SO}(2)$-symmetry about $\mathbf{e}$ implies
+\begin{equation}\tag{10}
+\langle \mathbf{C}_\rho \rangle_{c, r_0} - c = \Delta(\rho, c, r_0)\,\mathbf{e}, \qquad
+\Delta(\rho, c, r_0) = \bigl\langle \langle \mathbf{C}_\rho \rangle_{c, r_0} - c,\, \mathbf{e} \bigr\rangle \in \mathbb{R},
+\end{equation}
+
+so $\Delta < 0$ signifies a shift toward the attracting source $r_0$ and $\Delta > 0$ signifies a shift away from $r_0$. Our main theorems may be summarized as follows.
+\begin{enumerate}
+\item \textbf{Parallel-body geometry, Haar moments, and well-posedness (Theorems 2.1--2.3).} For every nonempty compact set $K \subset \mathbb{R}^3$ and $r > 0$, the spray-painted body (2) equals the Minkowski parallel body $K \oplus B_r$, preserves compactness and convexity, has strictly positive shell volume $\mathrm{vol}(G \setminus K) > 0$, and obeys the exact centroid lever law $C_{MG} - C_{MK} = (M_p/M_G)(\mathrm{cent}(G \setminus K) - C_{MK})$ with $M_p = \rho_p\,\mathrm{vol}(G \setminus K)$ and $M_G = M_K + M_p$. We establish from first principles the unique Haar probability measure on $\mathrm{SO}(3)$, the Archimedes projection formula, the isotropic orbital moment identities of orders $1$ through $4$, the exterior and interior $\mathrm{SO}(3)$ Newton shell theorems, unique existence and continuity of $\mathbf{C}_\rho(g; c, r_0)$ for all $D > R$, coupling independence, universal force-average invariance (8), axial collinearity (10), and exact position-average invariance $\langle \mathbf{C}_G \rangle = C_{MK}$ for spherically symmetric bodies centered at $C_{MK}$.
+\item \textbf{Universal quadrupole-dipole master law (Theorem 3.1).} For any integrable nonnegative $\rho$ of mass $M > 0$ supported in $B(c, R)$ with $R \ge 0$, define the mass-normalized traceless quadrupole tensor about $q \in \mathbb{R}^3$ by
+\end{enumerate}
+\begin{equation}\tag{11}
+Q_{ij}(\rho, q) = \frac{1}{M}\int_{\mathbb{R}^3} \rho(x)\bigl(3(x_i - q_i)(x_j - q_j) - \|x - q\|^2 \delta_{ij}\bigr)\,dx,
+\end{equation}
+
+and set $Q_c = Q(\rho, C_M(\rho))$, $Q_0 = Q(\rho, c)$, and $p = C_M(\rho) - c$. Then for all $D = \|c - r_0\| \ge 40 R$ with $D > 0$,
+\begin{equation}\tag{12}
+\left|\Delta(\rho, c, r_0) - \frac{c_3(\rho, c)}{D^3}\right| \le \frac{2 \cdot 10^8 R^5}{D^4},
+\end{equation}
+
+where the leading coefficient takes the two equivalent forms
+\begin{equation}\tag{13}
+c_3(\rho, c) = -\frac{3}{80}\|Q_c\|_F^2 + \frac{3}{20}\,p^{\mathsf{T}} Q_c p
+= -\frac{3}{80}\|Q_0\|_F^2 + \frac{3}{8}\,p^{\mathsf{T}} Q_0 p - \frac{21}{40}\|p\|^4,
+\end{equation}
+
+with $\|Q\|_F^2 = \sum_{i, j = 0}^2 Q_{ij}^2$ and $p^{\mathsf{T}} Q p = \sum_{i, j = 0}^2 p_i Q_{ij} p_j$. Thus $D^3(\langle \mathbf{C}_\rho \rangle_{c, c - D\mathbf{e}} - c) \to c_3(\rho, c)\mathbf{e}$ as $D \to \infty$, resolving both quantitative distance questions: $\|\langle \mathbf{C}_G \rangle - C_{MK}\| = |\Delta| = |c_3(\rho_G, C_{MK})| D^{-3} + O(D^{-4})$ and, for every $D > R$,
+\begin{equation}\tag{14}
+\|\langle \mathbf{C}_G \rangle - C_{MG}\|
+= \bigl\|\Delta(\rho_G, C_{MK}, r_0)\mathbf{e} - (C_{MG} - C_{MK})\bigr\|
+= \|C_{MG} - C_{MK}\| - \frac{c_3(\rho_G, C_{MK})}{D^3}\langle \hat{p}, \mathbf{e} \rangle + O(D^{-4})
+\end{equation}
+
+whenever $C_{MG} \ne C_{MK}$ (with $\hat{p} = \|p\|^{-1} p$).
+\begin{enumerate}[resume]
+\item \textbf{Central attraction and sharp $3/32$ repulsion threshold (Theorem 4.1).} At the center of mass, $c_3(\rho, C_M(\rho)) = -(3/80)\|Q_c\|_F^2 \le 0$, with equality if and only if $Q_c = 0$. Every real traceless $3 \times 3$ matrix $Q$ and vector $p \in \mathbb{R}^3$ obey $(p^{\mathsf{T}} Q p)^2 \le (2/3)\|Q\|_F^2 \|p\|^4$; consequently, $c_3(\rho, c) > 0$ implies the strict inequality
+\end{enumerate}
+\begin{equation}\tag{15}
+\|C_M(\rho) - c\|^4 > \frac{3}{32}\|Q_c\|_F^2.
+\end{equation}
+
+The constant $3/32 = 0.09375$ is sharp: no constant $\kappa > 3/32$ can replace $3/32$ in (15), either over abstract traceless symmetric tensors or over physical spray-painted convex balls.
+\begin{enumerate}[resume]
+\item \textbf{Eccentric painted-ball phase transition at $\lambda_* = 3/7$ and zero exceptions (Theorem 5.1).} Let $K = B(a_0, R_0)$ ($R_0 > 0$) carry an integrable nonnegative substrate density $\rho_K$ of mass $M_K > 0$ supported in $B(c_0, R_1) \subset K$ ($R_1 + a \le R_0$, $a = \|a_0 - c_0\| > 0$) and $\mathrm{SO}(3)$-invariant about $c_0$. Before painting, $C_{MK} = c_0$ and $\mathbf{C}_K(g) = \langle \mathbf{C}_K \rangle = c_0$ for all $g \in \mathrm{SO}(3)$ and $\|c_0 - r_0\| > R_1$. After painting with any $r > 0$ and $\rho_p > 0$, let $M_p = \rho_p \cdot \frac{4}{3}\pi((R_0 + r)^3 - R_0^3)$ and $\lambda = M_p/(M_K + M_p) \in (0, 1)$. Then $G = B(a_0, R_0 + r)$, $C_{MG} = c_0 + \lambda(a_0 - c_0)$, and for all $D = \|c_0 - r_0\| > R_0 + r + a$ with $D \ge 16 a$,
+\end{enumerate}
+\begin{equation}\tag{16}
+\left|\Delta(\rho_G, c_0, r_0) - \left(\frac{\gamma_3(\lambda) a^4}{D^3} + \frac{\gamma_5(\lambda) a^6}{D^5}\right)\right|
+\le \frac{2 \cdot 10^{11} a^7}{D^6},
+\end{equation}
+
+where
+\begin{equation}\tag{17}
+\gamma_3(\lambda) = \frac{3}{40}\lambda^2(1 - \lambda)(7\lambda - 3), \qquad
+\gamma_5(\lambda) = \frac{1}{280}\lambda^2(1 - \lambda)(539\lambda^3 - 1162\lambda^2 + 735\lambda - 120).
+\end{equation}
+
+For fixed $\rho_p > 0$, $\lambda = 3/7$ occurs at the unique thickness $r_* > 0$ determined by
+\begin{equation}\tag{18}
+(R_0 + r_*)^3 = R_0^3 + \frac{9 M_K}{16\pi\rho_p}.
+\end{equation}
+
+At $\lambda = 3/7$, $\gamma_3(3/7) = 0$ while $\gamma_5(3/7) = 108/12005 > 0$, giving $D^5(\langle \mathbf{C}_G \rangle - c_0) \to (108/12005) a^6 \mathbf{e}$. Hence $\Delta < 0$ for $0 < r < r_*$, $\Delta > 0$ for $r \ge r_*$, and $\langle \mathbf{C}_G \rangle \ne C_{MK}$ for every $r > 0$ and $\rho_p > 0$ at all sufficiently large $D$.
+\begin{enumerate}[resume]
+\item \textbf{Uniform painted hemisphere and Steiner-point limit (Theorem 6.1).} For the upper unit hemisphere $K_{\mathrm{hemi}} = \{x \in B(0, 1) : x_2 \ge 0\}$ with constant density $\rho_0 > 0$ and matching paint density $\rho_p = \rho_0$, the parallel body $G_r = K_{\mathrm{hemi}} \oplus B_r$ ($r \ge 0$) has exact volume and centroid
+\end{enumerate}
+\begin{equation}\tag{19}
+\mathrm{vol}(G_r) = \pi V(r), \qquad \mathrm{cent}(G_r) = \frac{M(r)}{V(r)} e_2,
+\end{equation}
+\begin{equation}\tag{20}
+V(r) = \frac{2}{3} + 3 r + \left(2 + \frac{\pi}{2}\right) r^2 + \frac{4}{3} r^3, \qquad
+M(r) = \frac{1}{4} + r + r^2 + \frac{1}{3} r^3.
+\end{equation}
+
+The height $c_z(r) = M(r)/V(r)$ decreases strictly on $[0, \infty)$ from $3/8$ to $1/4$, converging as $r \to \infty$ to the Steiner point $s(K_{\mathrm{hemi}}) = 3 \int_{\mathrm{SO}(3)} h_{K_{\mathrm{hemi}}}(g e_2)(g e_2)\,d\mu(g) = (1/4) e_2$ \cite{Schneider1971,Schneider2014}. Its central quadrupole tensor is $\mathrm{diag}(-q_c(r), -q_c(r), 2 q_c(r))$ with
+\begin{equation}\tag{21}
+q_c(r) = -\frac{r/4 + (\pi/4) r^2 + (2/3) r^3 + (\pi/16) r^4}{V(r)} - c_z(r)^2 < -\frac{9}{64} = q_c(0) \qquad (r > 0),
+\end{equation}
+
+and its leading shift coefficient about $C_{MK} = (3/8) e_2$ obeys
+\begin{equation}\tag{22}
+c_3(\rho_{G_r}, C_{MK}) = -\frac{9}{40} q_c(r)^2 + \frac{3}{10} q_c(r)\left(c_z(r) - \frac{3}{8}\right)^2
+< -\frac{729}{163840} = c_3(\rho_K, C_{MK}) < 0
+\end{equation}
+
+for every $r > 0$, forcing $\langle \mathbf{C}_{G_r} \rangle \ne C_{MK}$, $\langle \mathbf{C}_{G_r} \rangle \ne \langle \mathbf{C}_K \rangle$, and $\Delta(\rho_{G_r}, C_{MK}, r_0) < \Delta(\rho_K, C_{MK}, r_0) < 0$ at large $D$, with thick-coat scaling $\lim_{r \to \infty} r^{-2} c_3(\rho_{G_r}, C_{MK}) = -81\pi^2/163840$.
+\begin{enumerate}[resume]
+\item \textbf{Direct negative resolution with strictly positive density everywhere on $K$ (Theorem 7.1).} Setting $K = B(e_0, 4)$ and $\rho_K = 9\,\mathbf{1}_{B(0, 3)} + \mathbf{1}_{B(e_0, 4)} - 8\,\mathbf{1}_{B(e_0, 2)}$ yields a compact convex body with nonempty interior and piecewise-constant density taking values in $\{1, 2, 10\}$ on $K$ (so $\rho_K(x) \ge 1 > 0$ for every $x \in K$) and $0$ outside $K$, total mass $324\pi$, center of mass $C_{MK} = 0$, exact unpainted invariance $\mathbf{C}_K(g) = \langle \mathbf{C}_K \rangle = 0$ for all $g \in \mathrm{SO}(3)$ and $\|r_0\| > 5$, and exact painted-ball non-vanishing $\langle \mathbf{C}_G \rangle \ne 0$ for every $r > 0$ and $\rho_p > 0$ across all three regimes around $(4 + r_*)^3 = 64 + 729/(4\rho_p)$. Together with the uniform hemisphere, this refutes invariance across every physical density class.
+\end{enumerate}
+
+\section{Parallel-Body Geometry, SO(3) Haar Measure, and Effective Center of Gravity}
+
+\subsection{Spray-painted bodies and the centroid lever law}
+
+\begin{theorem}
+Let $K \subset \mathbb{R}^3$ be nonempty and compact, let $r > 0$ and $\rho_p > 0$, and let $\rho_K : \mathbb{R}^3 \to [0, \infty)$ be Lebesgue integrable with $\rho_K(x) = 0$ for $x \notin K$ and $M_K = \int_{\mathbb{R}^3} \rho_K(x)\,dx > 0$. Define $G$ and $\rho_G$ by (2). Then:
+\par\smallskip\noindent{\normalfont 1.} $G = K \oplus B_r = \{x \in \mathbb{R}^3 : \mathrm{dist}(x, K) \le r\}$, and $G$ is compact, nonempty, and Borel measurable; if $K$ is convex, then $G$ is convex and $(\mathrm{int}\,G) \ne \emptyset$.
+\par\smallskip\noindent{\normalfont 2.} The paint shell $G \setminus K$ is Borel measurable with $0 < \mathrm{vol}(G \setminus K) < \infty$.
+\par\smallskip\noindent{\normalfont 3.} The density $\rho_G$ is integrable, nonnegative, and supported in $G$, with total mass $M_G = M_K + \rho_p\,\mathrm{vol}(G \setminus K) > M_K$ and center-of-mass shift
+\begin{equation}\tag{23}
+C_{MG} - C_{MK} = \frac{\rho_p\,\mathrm{vol}(G \setminus K)}{M_G}\bigl(\mathrm{cent}(G \setminus K) - C_{MK}\bigr),
+\end{equation}
+where $\mathrm{cent}(S) = \mathrm{vol}(S)^{-1}\int_S x\,dx$. In particular, $C_{MG} = C_{MK}$ if and only if $\mathrm{cent}(G \setminus K) = C_{MK}$.
+\end{theorem}
+
+\begin{proof}
+Clearly $G \subset K \oplus B_r$ because $\partial K \subset K$ for closed $K$ and $0 \in B_r$. Conversely, let $x = y + z$ with $y \in K$ and $\|z\| \le r$, and suppose $x \notin K$. Along the segment $\gamma(t) = (1 - t)y + t x$ ($t \in [0, 1]$), the set $T = \{t \in [0, 1] : \gamma(t) \in K\}$ is closed and nonempty ($0 \in T$), so $t_* = \sup T \in T$ satisfies $t_* < 1$ (since $x \notin K$) and $\gamma(t) \notin K$ for all $t \in (t_*, 1]$. Hence $y_* = \gamma(t_*) \in K \cap \overline{\mathbb{R}^3 \setminus K} = \partial K$, while $\|x - y_*\| = (1 - t_*)\|x - y\| \le \|z\| \le r$, giving $x = y_* + (x - y_*) \in (\partial K \oplus B_r) \setminus K \subset G$. Thus $G = K \oplus B_r$ \cite{BonnesenFenchel1934,Schneider2014}. Since $K$ is nonempty and compact, $x \mapsto \mathrm{dist}(x, K)$ is attained on $K$, yielding $K \oplus B_r = \{x : \mathrm{dist}(x, K) \le r\}$. As the continuous image of $K \times B_r$ under addition, $G$ is compact (hence closed and Borel measurable); if $K$ is convex, $K \oplus B_r$ is convex as a Minkowski sum of convex sets, and for any $y_0 \in K$ the open ball $B^\circ(y_0, r)$ lies in $G$.
+
+To see $\mathrm{vol}(G \setminus K) > 0$, choose $x_0 \in K$ maximizing the first coordinate $x \mapsto x_0$ on compact $K$, and set $p_0 = x_0 + (r/2) e_0$. For every $x \in B^\circ(p_0, r/2)$, one has $\|x - x_0\| \le \|x - p_0\| + r/2 < r$ (so $x \in G$) and $x_0 - (x_0)_0 = (x - p_0)_0 + r/2 > 0$ (so $x \notin K$ by maximality of $(x_0)_0$). Thus $B^\circ(p_0, r/2) \subset G \setminus K$, giving $\mathrm{vol}(G \setminus K) \ge \frac{4}{3}\pi(r/2)^3 > 0$, while compactness of $G$ gives $\mathrm{vol}(G \setminus K) \le \mathrm{vol}(G) < \infty$.
+
+Since $\rho_K$ vanishes outside $K$, $\mathbf{1}_K \rho_K = \rho_K$, so $\rho_G = \rho_K + \rho_p\,\mathbf{1}_{G \setminus K}$ is integrable, nonnegative, and vanishes outside $G$. Integrating $\rho_G(x)$ and $\rho_G(x) x$ gives $M_G = M_K + M_p > M_K$ (with $M_p = \rho_p\,\mathrm{vol}(G \setminus K) > 0$) and $M_G C_{MG} = M_K C_{MK} + M_p\,\mathrm{cent}(G \setminus K)$. Subtracting $M_G C_{MK} = (M_K + M_p) C_{MK}$ and dividing by $M_G > 0$ yields (23), and since $M_p/M_G > 0$, $C_{MG} = C_{MK}$ holds if and only if $\mathrm{cent}(G \setminus K) = C_{MK}$.
+\end{proof}
+
+\subsection{Normalized SO(3) Haar measure, isotropic moments, and Newton's shell theorem}
+
+Equip $\mathrm{SO}(3) = \{g \in M_3(\mathbb{R}) : g^{\mathsf{T}} g = I_3,\, \det g = 1\}$ with its subspace Borel $\sigma$-algebra and compact topological group structure, acting by linear isometries $v \mapsto g v$ on Euclidean $\mathbb{R}^3$.
+
+\begin{theorem}
+There exists a unique left Haar probability measure $\mu$ on $\mathrm{SO}(3)$, and $\mu$ is both right-translation invariant and inversion invariant. Moreover:
+\par\smallskip\noindent{\normalfont 1.} (Archimedes projection law.) For all unit vectors $v, e \in S^2$ and every continuous $\phi : \mathbb{R} \to \mathbb{R}$,
+\begin{equation}\tag{24}
+\int_{\mathrm{SO}(3)} \phi(\langle g v, e \rangle)\,d\mu(g) = \frac{1}{2}\int_{-1}^1 \phi(t)\,dt.
+\end{equation}
+\par\smallskip\noindent{\normalfont 2.} (Isotropic orbital moments.) For all $v, a, b, c, d \in \mathbb{R}^3$,
+\begin{equation}\tag{25}
+\int_{\mathrm{SO}(3)} g v\,d\mu(g) = 0, \qquad
+\int_{\mathrm{SO}(3)} \langle g v, a \rangle \langle g v, b \rangle\,d\mu(g) = \frac{\|v\|^2}{3}\langle a, b \rangle,
+\end{equation}
+\begin{equation}\tag{26}
+\int_{\mathrm{SO}(3)} \langle g v, a \rangle \langle g v, b \rangle \langle g v, c \rangle\,d\mu(g) = 0,
+\end{equation}
+\begin{equation}\tag{27}
+\int_{\mathrm{SO}(3)} \langle g v, a \rangle \langle g v, b \rangle \langle g v, c \rangle \langle g v, d \rangle\,d\mu(g)
+= \frac{\|v\|^4}{15}\bigl(\langle a, b \rangle \langle c, d \rangle
++ \langle a, c \rangle \langle b, d \rangle + \langle a, d \rangle \langle b, c \rangle\bigr).
+\end{equation}
+\par\smallskip\noindent{\normalfont 3.} (3D Newton shell theorem.) For all $G_N, M_{\mathrm{ext}} \in \mathbb{R}$, $a, r_0, w \in \mathbb{R}^3$ with $a \ne r_0$ and $\|w\| \ne \|a - r_0\|$,
+\begin{equation}\tag{28}
+\int_{\mathrm{SO}(3)} \mathbf{g}(a + g w)\,d\mu(g) = \begin{cases}
+\mathbf{g}(a), & \|w\| < \|a - r_0\|, \\
+0, & \|w\| > \|a - r_0\|.
+\end{cases}
+\end{equation}
+Consequently, for every integrable density $\rho : \mathbb{R}^3 \to \mathbb{R}$ (not necessarily nonnegative) supported in $B(a, R)$ with $R < \|a - r_0\|$ and satisfying $\rho(a + g(x - a)) = \rho(x)$ for all $g \in \mathrm{SO}(3)$, one has $\int_{\mathbb{R}^3} \rho(x)\mathbf{g}(x)\,dx = M\,\mathbf{g}(a)$; in particular, for $0 \le R_1 \le R_2 < \|a - r_0\|$,
+\begin{equation}\tag{29}
+\int_{B(a, R_2) \setminus B(a, R_1)} \mathbf{g}(x)\,dx = \frac{4}{3}\pi(R_2^3 - R_1^3)\,\mathbf{g}(a).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Compactness of $\mathrm{SO}(3)$ (closed in $M_3(\mathbb{R})$ with $|g_{ij}| \le 1$) supplies a unique normalized left Haar measure $\mu$ \cite{Mattila1995}; for any $h \in \mathrm{SO}(3)$, right translation $\mu_h(E) = \mu(E h)$ is again a left Haar probability measure, so $\mu_h = \mu$ by uniqueness, and then $\mu^{\mathrm{inv}}(E) = \mu(E^{-1})$ is left-invariant with total mass $1$, giving $\mu^{\mathrm{inv}} = \mu$.
+
+For (24), $\mathrm{SO}(3)$ acts transitively on $S^2$: given any $w \in S^2$, choosing an orthonormal frame $(u_1, u_2, w)$ with $\det[u_1, u_2, w] = 1$ sends $e_2 \mapsto w$. By two-sided invariance of $\mu$, for every continuous $f : \mathbb{R}^3 \to \mathbb{R}$ and $v \in S^2$, integrating $f(g(\|x\|^{-1} x))$ over $\mathrm{SO}(3) \times (B^\circ(0, 1) \setminus \{0\})$ via Fubini and $\mathrm{SO}(3)$-invariance of Lebesgue measure gives
+\begin{equation}\tag{30}
+\int_{\mathrm{SO}(3)} f(g v)\,d\mu(g)
+= \frac{3}{4\pi}\int_{B^\circ(0, 1)} f\bigl(\|x\|^{-1} x\bigr)\,dx.
+\end{equation}
+
+Choosing $h \in \mathrm{SO}(3)$ with $h e_2 = e$ and applying (30) to $f(u) = \phi(u_2)$ in cylindrical-polar coordinates $(s\cos\theta, s\sin\theta, z)$ on $B^\circ(0, 1)$, for each $z \in (-1, 1) \setminus \{0\}$ the inner integral evaluates to $2\pi \int_0^{\sqrt{1 - z^2}} s\,\phi(z/\sqrt{s^2 + z^2})\,ds = 2\pi \int_{|z|}^1 u\,\phi(z/u)\,du$ via $u = \sqrt{s^2 + z^2}$. Exchanging the $z$- and $u$-integrals and setting $z = u t$ yields the value $(3/(4\pi)) \cdot 2\pi \int_0^1 u^2\,du \int_{-1}^1 \phi(t)\,dt = \frac{1}{2}\int_{-1}^1 \phi(t)\,dt$, proving (24).
+
+For (25)--(27), applying (24) to $\phi(t) = t^k$ gives $\int_{\mathrm{SO}(3)} \langle g v, u \rangle^k\,d\mu(g) = \|v\|^k/(k + 1)$ for even $k$ and $0$ for odd $k$ (homogenizing in $\|v\|$ and $\|u\|$). Hence $k = 1, 3$ give $\int g v\,d\mu = 0$ and, by polarization of $(a + b + c)^3$, (26); $k = 2$ polarized on $a + b$ gives (25); and $k = 4$ gives $\int \langle g v, u \rangle^4\,d\mu = \frac{1}{5}\|v\|^4 \|u\|^4 = \frac{1}{15}\|v\|^4 \cdot 3\langle u, u \rangle^2$, which matches (27) on the diagonal $a = b = c = d = u$ and therefore for all $a, b, c, d \in \mathbb{R}^3$ by symmetric multilinear polarization of $(t_1 a + t_2 b + t_3 c + t_4 d)^4$.
+
+For (28), set $d = a - r_0$, $D = \|d\| > 0$, $\mathbf{e} = D^{-1} d$, and $s = \|w\| \ne D$ (the case $s = 0$ being trivial). If $h \in \mathrm{SO}(3)$ is the half-turn fixing $\mathbf{e}$ and negating $\mathbf{e}^\perp$, left invariance $g \mapsto h g$ shows that the component of $\int \mathbf{g}(a + g w)\,d\mu(g)$ orthogonal to $\mathbf{e}$ vanishes. The radial component reduces by (24) to
+\begin{equation}\tag{31}
+-\frac{G_N M_{\mathrm{ext}}}{2}\int_{-1}^1 \frac{D + s t}{(D^2 + 2 D s t + s^2)^{3/2}}\,dt.
+\end{equation}
+
+For $t \in (-1, 1)$, let $u(t) = \sqrt{D^2 + 2 D s t + s^2} > |D - s| > 0$. Direct differentiation verifies $\frac{d}{dt}\bigl((s - D t)/(D^2 s\,u(t))\bigr) = -(D + s t)/u(t)^3$ when $s > 0$. Since $u(1) = D + s$ and $u(-1) = |D - s|$, the fundamental theorem of calculus evaluates the integral in (31) to $D^{-2}(1 + (D - s)/|D - s|)$, which equals $2/D^2$ for $s < D$ (yielding $-(G_N M_{\mathrm{ext}}/D^2)\mathbf{e} = \mathbf{g}(a)$) and $0$ for $s > D$ (yielding $0$) \cite{Kellogg1967}. For any integrable $\mathrm{SO}(3)$-radial $\rho$ supported in $B(a, R)$ with $R < D$, invariance of Lebesgue measure under $x \mapsto a + g(x - a)$, Fubini's theorem on $\mathrm{SO}(3) \times \mathbb{R}^3$, and (28) give $\int \rho(x)\mathbf{g}(x)\,dx = \int \rho(x)\bigl(\int \mathbf{g}(a + g(x - a))\,d\mu(g)\bigr)dx = M\,\mathbf{g}(a)$. Applying this to $\mathbf{1}_{B(a, R_2)}$ and $\mathbf{1}_{B(a, R_1)}$ and subtracting gives (29).
+\end{proof}
+
+\subsection{Well-posedness, force-average invariance, and axial symmetry}
+
+\begin{theorem}
+Let $G_N > 0$, $M_{\mathrm{ext}} > 0$, $r_0, c \in \mathbb{R}^3$, $R \ge 0$, and let $\rho : \mathbb{R}^3 \to [0, \infty)$ be integrable with $M = \int_{\mathbb{R}^3} \rho(x)\,dx > 0$ and $\rho(x) = 0$ whenever $\|x - c\| > R$. Assume $D = \|c - r_0\| > R$. Then:
+\par\smallskip\noindent{\normalfont 1.} The maps $\mathbf{g} : \mathbb{R}^3 \setminus \{r_0\} \to \mathbb{R}^3 \setminus \{0\}$ and $\mathbf{g}^{-1} : \mathbb{R}^3 \setminus \{0\} \to \mathbb{R}^3 \setminus \{r_0\}$ in (3) and (7) are mutual two-sided inverses.
+\par\smallskip\noindent{\normalfont 2.} For every $g \in \mathrm{SO}(3)$, $\mathbf{F}_\rho(g; c, r_0) \ne 0$, and $\mathbf{C}_\rho(g; c, r_0) = \mathbf{g}^{-1}(M^{-1}\mathbf{F}_\rho(g; c, r_0))$ is the unique point of $\mathbb{R}^3 \setminus \{r_0\}$ satisfying (5). Moreover, $g \mapsto \mathbf{C}_\rho(g; c, r_0)$ is continuous on $\mathrm{SO}(3)$, and neither $\mathbf{C}_\rho(g; c, r_0)$ nor $\langle \mathbf{C}_\rho \rangle_{c, r_0}$ depends on $(G_N, M_{\mathrm{ext}})$.
+\par\smallskip\noindent{\normalfont 3.} (Universal force-average invariance.) $\int_{\mathrm{SO}(3)} \mathbf{F}_\rho(g; c, r_0)\,d\mu(g) = M\,\mathbf{g}(c)$ and (8) hold.
+\par\smallskip\noindent{\normalfont 4.} (Radial decomposition.) With $\mathbf{e} = D^{-1}(c - r_0)$, (10) holds and
+\begin{equation}\tag{32}
+\Delta(\rho, c, r_0) = D \int_{\mathrm{SO}(3)} \left(\frac{\langle \mathbf{u}(g), \mathbf{e} \rangle}{\|\mathbf{u}(g)\|^{3/2}} - 1\right) d\mu(g),
+\end{equation}
+where $\mathbf{u}(g) = \frac{D^2}{M}\int_{\mathbb{R}^3} \rho(y)\,\frac{(c - r_0) + g(y - c)}{\|(c - r_0) + g(y - c)\|^3}\,dy$ is the dimensionless normalized inward force.
+\par\smallskip\noindent{\normalfont 5.} (Spherical symmetry baseline.) If $\rho(c + g(x - c)) = \rho(x)$ for all $g \in \mathrm{SO}(3)$, then $\mathbf{C}_\rho(g; c, r_0) = c$ for all $g \in \mathrm{SO}(3)$ and $\langle \mathbf{C}_\rho \rangle_{c, r_0} = c$. In particular, for a ball $K = B(c, R_0)$ with radial density $\rho_K$ about $c = C_{MK}$, uniform spray painting of any $r > 0$ and $\rho_p > 0$ preserves $\mathbf{C}_G(g) = \langle \mathbf{C}_G \rangle = C_{MK}$ for all $D > R_0 + r$.
+\end{theorem}
+
+\begin{proof}
+(1) For $x \ne r_0$, $\|\mathbf{g}(x)\| = G_N M_{\mathrm{ext}}/\|x - r_0\|^2 > 0$, so $\|\mathbf{g}(x)\|^{3/2} = (G_N M_{\mathrm{ext}})^{3/2}/\|x - r_0\|^3$ so substituting $\mathbf{g}(x)$ into (7) returns $x$; likewise, for any $w \ne 0$, one has $\|\mathbf{g}^{-1}(w) - r_0\| = (G_N M_{\mathrm{ext}}/\|w\|)^{1/2} > 0$ and substituting $\mathbf{g}^{-1}(w)$ into (3) returns $w$.
+
+(2) Changing variables via $y = g^{-1}(x - c) + c$ (which preserves Lebesgue measure) yields $\mathbf{F}_\rho(g; c, r_0) = -(G_N M_{\mathrm{ext}} M / D^2)\mathbf{u}(g)$. For every $y \in B(c, R)$, setting $v = (c - r_0) + g(y - c)$, we have $0 < D - R \le \|v\| \le D + R$ and $\langle v, \mathbf{e} \rangle = D + \langle g(y - c), \mathbf{e} \rangle \ge D - R > 0$, so the integrand of $\langle \mathbf{u}(g), \mathbf{e} \rangle$ is bounded below by $\rho(y) D^2 (D - R)/(D + R)^3$. Integrating gives
+\begin{equation}\tag{33}
+\langle \mathbf{u}(g), \mathbf{e} \rangle \ge \frac{D^2(D - R)}{(D + R)^3} > 0,
+\end{equation}
+
+whence $\mathbf{u}(g) \ne 0$ and $\mathbf{F}_\rho(g; c, r_0) \ne 0$. Uniqueness and explicit form of $\mathbf{C}_\rho(g; c, r_0)$ follow from (1). Moreover, plugging $M^{-1}\mathbf{F}_\rho(g; c, r_0) = -(G_N M_{\mathrm{ext}}/D^2)\mathbf{u}(g)$ into (7) cancels $G_N M_{\mathrm{ext}}$ identically:
+\begin{equation}\tag{34}
+\mathbf{C}_\rho(g; c, r_0) - c = D\left(\frac{\mathbf{u}(g)}{\|\mathbf{u}(g)\|^{3/2}} - \mathbf{e}\right).
+\end{equation}
+
+Dominated convergence on $B(c, R)$ (with uniform majorant $D^2(D - R)^{-2}\rho(y)$) gives continuity of $g \mapsto \mathbf{u}(g)$, and since $\|\mathbf{u}(g)\| \ge \langle \mathbf{u}(g), \mathbf{e} \rangle > 0$, continuity of $g \mapsto \mathbf{C}_\rho(g; c, r_0)$ and coupling independence follow.
+
+(3) Applying Fubini's theorem on $\mathrm{SO}(3) \times \mathbb{R}^3$ and (28) (since $\|y - c\| \le R < D$ on $\mathrm{supp}\,\rho$) yields $\int \mathbf{F}_\rho(g; c, r_0)\,d\mu(g) = \int \rho(y)\bigl(\int \mathbf{g}(c + g(y - c))\,d\mu(g)\bigr)dy = M\,\mathbf{g}(c)$, and applying $\mathbf{g}^{-1}(M^{-1}(\cdot))$ yields (8).
+
+(4) Let $h \in \mathrm{SO}(3)$ be the half-turn with $h \mathbf{e} = \mathbf{e}$ and $h u = -u$ for $u \perp \mathbf{e}$. Since $h(c - r_0) = c - r_0$, one has $\mathbf{u}(h g) = h\,\mathbf{u}(g)$ and $\|\mathbf{u}(h g)\| = \|\mathbf{u}(g)\|$, so by left invariance of $\mu$ the vector $v = \langle \mathbf{C}_\rho \rangle_{c, r_0} - c$ satisfies $h v = v$. Thus $v - \langle v, \mathbf{e} \rangle \mathbf{e} \in \mathbf{e}^\perp$ is negated and fixed by $h$, hence vanishes, giving (10); pairing (34) with $\mathbf{e}$ gives (32).
+
+(5) When $\rho$ is $\mathrm{SO}(3)$-invariant about $c$, $\rho^{(g, c)} = \rho$ and Theorem 2.2(3) gives $\mathbf{F}_\rho(g; c, r_0) = M\,\mathbf{g}(c)$, so $\mathbf{C}_\rho(g; c, r_0) = c$ and $\langle \mathbf{C}_\rho \rangle_{c, r_0} = c$. For $K = B(c, R_0)$ with radial $\rho_K$, $G = B(c, R_0 + r)$ and $\rho_G$ remain radial about $c = C_{MK}$.
+\end{proof}
+
+\section{The Universal Quadrupole-Dipole Master Law}
+
+We now expand the dimensionless radial integrand $\langle \mathbf{u}(g), \mathbf{e} \rangle \|\mathbf{u}(g)\|^{-3/2} - 1$ in (32) to fourth order in $D^{-1}$ with explicit uniform remainder estimates, and compute its exact $\mathrm{SO}(3)$ Haar integral.
+
+\subsection{Multipole kernels and fourth-order radial response}
+
+For a fixed unit vector $\mathbf{e} \in S^2$ and $z \in \mathbb{R}^3$, recall the standard multipole expansion of the inverse-square kernel $(\mathbf{e} + z)/\|\mathbf{e} + z\|^3 = (\mathbf{e} + z)(1 + w)^{-3/2}$ with $w = 2\langle z, \mathbf{e} \rangle + \|z\|^2$. Using the degree-$4$ Taylor polynomial $P_4(w) = 1 - \frac{3}{2}w + \frac{15}{8}w^2 - \frac{35}{16}w^3 + \frac{315}{128}w^4$ of $(1 + w)^{-3/2}$ and grouping homogeneous terms of degrees $0, 1, 2, 3, 4$ in $z$ yields
+\begin{equation}\tag{35}
+\frac{\mathbf{e} + z}{\|\mathbf{e} + z\|^3} = \mathbf{e} + \sum_{k=1}^4 \mathcal{K}_k(\mathbf{e}, z) + \mathcal{R}_{\mathrm{ker}}(\mathbf{e}, z),
+\end{equation}
+
+where the homogeneous vector multipole kernels $\mathcal{K}_k(\mathbf{e}, z)$ (related to Legendre polynomials $P_k$ and their derivatives \cite{Kellogg1967}) are given explicitly with $s = \langle z, \mathbf{e} \rangle$ and $r^2 = \|z\|^2$ by
+\[
+\begin{aligned}
+\mathcal{K}_1(\mathbf{e}, z) &= z - 3 s \mathbf{e}, \\
+\mathcal{K}_2(\mathbf{e}, z) &= \left(\frac{15}{2} s^2 - \frac{3}{2} r^2\right)\mathbf{e} - 3 s z, \\
+\mathcal{K}_3(\mathbf{e}, z) &= \left(-\frac{35}{2} s^3 + \frac{15}{2} s r^2\right)\mathbf{e} + \left(\frac{15}{2} s^2 - \frac{3}{2} r^2\right) z, \\
+\mathcal{K}_4(\mathbf{e}, z) &= \left(\frac{315}{8} s^4 - \frac{105}{4} s^2 r^2 + \frac{15}{8} r^4\right)\mathbf{e} + \left(-\frac{35}{2} s^3 + \frac{15}{2} s r^2\right) z.
+\end{aligned}
+\]
+
+Notice that the radial projections $a_k = \langle \mathcal{K}_k(\mathbf{e}, z), \mathbf{e} \rangle = -(k + 1) r^k P_k(s/r)$ are:
+\[
+\begin{aligned}
+\langle \mathcal{K}_1(\mathbf{e}, z), \mathbf{e} \rangle &= -2 s, &
+\langle \mathcal{K}_2(\mathbf{e}, z), \mathbf{e} \rangle &= \frac{9}{2} s^2 - \frac{3}{2} r^2, \\
+\langle \mathcal{K}_3(\mathbf{e}, z), \mathbf{e} \rangle &= -10 s^3 + 6 s r^2, &
+\langle \mathcal{K}_4(\mathbf{e}, z), \mathbf{e} \rangle &= \frac{175}{8} s^4 - \frac{75}{4} s^2 r^2 + \frac{15}{8} r^4.
+\end{aligned}
+\]
+
+\begin{lemma}[Algebraic Taylor error bounds]
+Let $\mathbf{e} \in S^2$.
+\par\smallskip\noindent{\normalfont 1.} For every $w \in \mathbb{R}$ with $|w| \le 1/2$, $|(1 + w)^{-3/2} - P_4(w)| \le 40 |w|^5$.
+\par\smallskip\noindent{\normalfont 2.} For every $z \in \mathbb{R}^3$ with $\|z\| \le 1/6$, $\|\mathcal{R}_{\mathrm{ker}}(\mathbf{e}, z)\| \le 7500 \|z\|^5$, while $\|\mathcal{K}_k(\mathbf{e}, z)\| \le C_k \|z\|^k$ for all $z \in \mathbb{R}^3$ with $(C_1, C_2, C_3, C_4) = (4, 12, 34, 93)$.
+\par\smallskip\noindent{\normalfont 3.} For every $d \in \mathbb{R}^3$, decompose $d = \alpha \mathbf{e} + \beta$ with $\alpha = \langle d, \mathbf{e} \rangle$ and $\beta = d - \alpha \mathbf{e} \perp \mathbf{e}$, and set
+\begin{equation}\tag{36}
+\Phi_4(\mathbf{e}, d) = -\frac{1}{2}\alpha + \frac{3}{8}\alpha^2 - \frac{3}{4}\|\beta\|^2
+- \frac{5}{16}\alpha^3 + \frac{15}{8}\alpha\|\beta\|^2
++ \frac{35}{128}\alpha^4 - \frac{105}{32}\alpha^2\|\beta\|^2 + \frac{21}{32}\|\beta\|^4.
+\end{equation}
+If $\|d\| \le 1/8$, then $\mathbf{e} + d \ne 0$ and
+\begin{equation}\tag{37}
+\left|\frac{\langle \mathbf{e} + d, \mathbf{e} \rangle}{\|\mathbf{e} + d\|^{3/2}} - 1 - \Phi_4(\mathbf{e}, d)\right| \le 4000 \|d\|^5.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+(1) With $Q_4(w) = P_4(w)^2$, direct expansion gives $(1 + w)^3 Q_4(w) = 1 + w^5 S(w)$ where $S$ is an explicit degree-$6$ polynomial bounded by $|S(w)| \le 15$ for $|w| \le 1/2$, while $(1 + w)^{-3/2} + P_4(w) \ge 2^{-3/2} > 1/3$ and $(1 + w)^{-3} \le 8$; dividing $|(1 + w)^{-3} - Q_4(w)| \le 8 \cdot 15 |w|^5$ by $(1 + w)^{-3/2} + P_4(w)$ gives $|(1 + w)^{-3/2} - P_4(w)| \le 40 |w|^5$.
+
+(2) For $\|z\| \le 1/6$, $|w| = |2 s + r^2| \le (13/6)\|z\| < 1/2$, so (1) bounds $\|(\mathbf{e} + z)((1 + w)^{-3/2} - P_4(w))\| \le (7/6) \cdot 40 (13/6)^5 \|z\|^5$, while the homogeneous terms of degrees $5$ through $9$ in $(\mathbf{e} + z) P_4(2 s + r^2)$ sum in norm to less than $5000 \|z\|^5$, giving $\|\mathcal{R}_{\mathrm{ker}}(\mathbf{e}, z)\| \le 7500 \|z\|^5$. The bounds $\|\mathcal{K}_k\| \le C_k \|z\|^k$ follow from $|s| \le \|z\|$ and the triangle inequality.
+
+(3) Write $\|\mathbf{e} + d\|^2 = 1 + u$ with $u = 2\alpha + \alpha^2 + \|\beta\|^2$. For $\|d\| \le 1/8$, $|u| \le (17/8)\|d\| < 1/2$, and applying the degree-$4$ Taylor polynomial $1 - \frac{3}{4}u + \frac{21}{32}u^2 - \frac{77}{128}u^3 + \frac{1155}{2048}u^4$ of $(1 + u)^{-3/4}$ to $(1 + \alpha)(1 + u)^{-3/4} - 1$ collects the homogeneous terms of degrees $1, 2, 3, 4$ in $(\alpha, \beta)$ into (36), with total remainder bounded by $4000 \|d\|^5$.
+\end{proof}
+
+\subsection{Statement and proof of the master law}
+
+\begin{theorem}[Universal Quadrupole-Dipole Asymptotic]
+Let $\rho : \mathbb{R}^3 \to [0, \infty)$ be integrable with mass $M = \int_{\mathbb{R}^3} \rho(x)\,dx > 0$, supported in $B(c, R)$ for some $c \in \mathbb{R}^3$ and $R \ge 0$. Define $Q(\rho, q)$ by (11), $Q_c = Q(\rho, C_M(\rho))$, $Q_0 = Q(\rho, c)$, $p = C_M(\rho) - c$, and $c_3(\rho, c)$ by (13). Let $G_N > 0$, $M_{\mathrm{ext}} > 0$, and let $\mu$ be the normalized Haar probability measure on $\mathrm{SO}(3)$. Then:
+\par\smallskip\noindent{\normalfont 1.} $Q_c$ is symmetric and traceless ($\sum_{i=0}^2 (Q_c)_{ii} = 0$), and the two expressions in (13) are identically equal.
+\par\smallskip\noindent{\normalfont 2.} For every $r_0 \in \mathbb{R}^3$ with $D = \|c - r_0\| > 0$ and $D \ge 40 R$,
+\begin{equation}\tag{38}
+\left|\Delta(\rho, c, r_0) - \frac{c_3(\rho, c)}{D^3}\right| \le \frac{2 \cdot 10^8 R^5}{D^4}, \qquad
+\bigl\|\langle \mathbf{C}_\rho \rangle_{c, r_0} - c\bigr\| \le \frac{5000002\,R^4}{D^3}.
+\end{equation}
+\par\smallskip\noindent{\normalfont 3.} For every unit vector $\mathbf{e} \in S^2$,
+\begin{equation}\tag{39}
+\lim_{D \to \infty} D^3 \bigl(\langle \mathbf{C}_\rho \rangle_{c, c - D\mathbf{e}} - c\bigr) = c_3(\rho, c)\mathbf{e}, \qquad
+\lim_{D \to \infty} D^3 \Delta(\rho, c, c - D\mathbf{e}) = c_3(\rho, c).
+\end{equation}
+\par\smallskip\noindent{\normalfont 4.} For every $r_0 \in \mathbb{R}^3$ with $D > R$, $\|\langle \mathbf{C}_\rho \rangle_{c, r_0} - C_M(\rho)\| = \|\Delta(\rho, c, r_0)\mathbf{e} - (C_M(\rho) - c)\|$. Moreover, if $c_3(\rho, c) \ne 0$, there exists $D_0 > R$ such that for all $\|c - r_0\| \ge D_0$, $\langle \mathbf{C}_\rho \rangle_{c, r_0} \ne c$ and $\Delta(\rho, c, r_0)$ has the strict sign of $c_3(\rho, c)$.
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1 (Parallel-axis identity).} Symmetry and vanishing trace of $Q(\rho, q)$ are immediate from (11). Substituting $x - c = (x - C_M(\rho)) + p$ into (11) and using $\int \rho(x)(x - C_M(\rho))\,dx = 0$ yields the quadrupole parallel-axis relation
+\begin{equation}\tag{40}
+(Q_0)_{ij} = (Q_c)_{ij} + 3 p_i p_j - \|p\|^2 \delta_{ij}.
+\end{equation}
+
+Taking the Frobenius norm squared of (40) and using $\mathrm{tr}(Q_c) = 0$ gives $\|Q_0\|_F^2 = \|Q_c\|_F^2 + 6 p^{\mathsf{T}} Q_c p + 6\|p\|^4$, while multiplying (40) by $p_i p_j$ and summing gives $p^{\mathsf{T}} Q_0 p = p^{\mathsf{T}} Q_c p + 2\|p\|^4$. Therefore
+\[
+-\frac{3}{80}\|Q_0\|_F^2 + \frac{3}{8}\,p^{\mathsf{T}} Q_0 p - \frac{21}{40}\|p\|^4
+= -\frac{3}{80}\|Q_c\|_F^2 + \left(-\frac{18}{80} + \frac{3}{8}\right) p^{\mathsf{T}} Q_c p
++ \left(-\frac{18}{80} + \frac{6}{8} - \frac{21}{40}\right)\|p\|^4,
+\]
+
+which simplifies to $-\frac{3}{80}\|Q_c\|_F^2 + \frac{3}{20} p^{\mathsf{T}} Q_c p$ since $-18/80 + 30/80 = 3/20$ and $-18/80 + 60/80 - 42/80 = 0$.
+
+\textbf{Step 2 (Multipole-response expansion of $\mathbf{u}(g)$).} Assume $D > 0$ and $D \ge 40 R$ (if $R = 0$, $\rho$ vanishes outside $\{c\}$, impossible since $M > 0$; thus $R > 0$ and $D > R$). Setting $t = D^{-1}$ and integrating (35) at $z = t g(y - c)$ against $M^{-1}\rho(y)$ yields $\mathbf{u}(g) = \mathbf{e} + d(g)$ with
+\begin{equation}\tag{41}
+d(g) = \sum_{k=1}^4 t^k K_k(g) + \mathcal{E}(g), \qquad
+K_k(g) = \frac{1}{M}\int_{\mathbb{R}^3} \rho(y)\,\mathcal{K}_k\bigl(\mathbf{e}, g(y - c)\bigr)\,dy,
+\end{equation}
+
+where by Lemma 3.1(2) (since $R t \le 1/40 < 1/6$) we have $\|K_k(g)\| \le C_k R^k$, $\|\mathcal{E}(g)\| \le 7500 (R t)^5$, and $\|d(g)\| \le 5 R t \le 1/8$. Write $a_k(g) = \langle K_k(g), \mathbf{e} \rangle$ and $b_k(g) = K_k(g) - a_k(g)\mathbf{e} \perp \mathbf{e}$. Substituting (41) into $\Phi_4(\mathbf{e}, d(g))$ in (36) and collecting powers $t, t^2, t^3, t^4$ produces
+\begin{equation}\tag{42}
+\left|\frac{\langle \mathbf{u}(g), \mathbf{e} \rangle}{\|\mathbf{u}(g)\|^{3/2}} - 1 - \sum_{m=1}^4 t^m \Psi_m(g)\right|
+\le 2 \cdot 10^8 (R t)^5,
+\end{equation}
+
+where the four homogeneous response coefficients are:
+\[
+\begin{aligned}
+\Psi_1 &= -\frac{1}{2} a_1, \\
+\Psi_2 &= -\frac{1}{2} a_2 + \frac{3}{8} a_1^2 - \frac{3}{4}\|b_1\|^2, \\
+\Psi_3 &= -\frac{1}{2} a_3 + \frac{3}{4} a_1 a_2 - \frac{3}{2}\langle b_1, b_2 \rangle - \frac{5}{16} a_1^3 + \frac{15}{8} a_1 \|b_1\|^2, \\
+\Psi_4 &= -\frac{1}{2} a_4 + \frac{3}{8} a_2^2 - \frac{3}{4}\|b_2\|^2 + \left(\frac{3}{4} a_1 a_3 - \frac{3}{2}\langle b_1, b_3 \rangle\right) \\
+&\quad - \frac{15}{16} a_1^2 a_2 + \frac{15}{8} a_2 \|b_1\|^2 + \frac{15}{4} a_1 \langle b_1, b_2 \rangle
++ \frac{35}{128} a_1^4 - \frac{105}{32} a_1^2 \|b_1\|^2 + \frac{21}{32}\|b_1\|^4.
+\end{aligned}
+\]
+
+\textbf{Step 3 (Exact identification of $K_1, K_2$ in terms of $p$ and $Q_0$).} Let $u = u(g) = g^{-1}\mathbf{e} \in S^2$. Integrating $\mathcal{K}_1$ and $\mathcal{K}_2$ against $M^{-1}\rho(y)$ and writing $\langle g(y - c), \mathbf{e} \rangle = \langle y - c, u \rangle$ gives directly:
+\[
+\begin{aligned}
+K_1(g) &= g p - 3\langle p, u \rangle \mathbf{e}, &
+a_1(g) &= -2\langle p, u \rangle, &
+b_1(g) &= g p - \langle p, u \rangle \mathbf{e}, \\
+K_2(g) &= \frac{5}{2}(u^{\mathsf{T}} Q_0 u)\mathbf{e} - g(Q_0 u), &
+a_2(g) &= \frac{3}{2}(u^{\mathsf{T}} Q_0 u), &
+b_2(g) &= (u^{\mathsf{T}} Q_0 u)\mathbf{e} - g(Q_0 u),
+\end{aligned}
+\]
+
+where for $K_2$ we used $\frac{15}{2}\langle z, u \rangle^2 - \frac{3}{2}\|z\|^2 = \frac{5}{2}(3\langle z, u \rangle^2 - \|z\|^2) + \|z\|^2$ and $3\langle z, u \rangle z - \|z\|^2 u = (3 z z^{\mathsf{T}} - \|z\|^2 I_3) u$ (so the $\|z\|^2 \mathbf{e} = \|z\|^2 g u$ terms cancel identically). Consequently, with $\sigma(u) = \langle p, u \rangle$, $q(u) = u^{\mathsf{T}} Q_0 u$, and $\tau(u) = \langle p, Q_0 u \rangle$, orthogonality of $g$ yields the exact scalar identities
+\begin{equation}\tag{43}
+\|b_1\|^2 = \|p\|^2 - \sigma(u)^2, \qquad
+\|b_2\|^2 = \|Q_0 u\|^2 - q(u)^2, \qquad
+\langle b_1, b_2 \rangle = q(u)\sigma(u) - \tau(u).
+\end{equation}
+
+\textbf{Step 4 (Exact cancellation of $\int \Psi_1$, $\int \Psi_2$, $\int \Psi_3$, $\int a_4$, and the dipole-octupole term).} By inversion invariance of $\mu$ (Theorem 2.2), $u = g^{-1}\mathbf{e}$ has the same law as $g\mathbf{e}$.
+\begin{itemize}
+\item \emph{Orders $m = 1$ and $m = 3$:} Under the substitution $u \mapsto -u$ (realized via a half-turn sending $\mathbf{e} \mapsto -\mathbf{e}$ and two-sided Haar invariance), $\sigma(-u) = -\sigma(u)$, $q(-u) = q(u)$, $\tau(-u) = -\tau(u)$, and $a_3$ flips sign; hence $\Psi_1$ and $\Psi_3$ are odd in $u$, giving $\int_{\mathrm{SO}(3)} \Psi_1\,d\mu = \int_{\mathrm{SO}(3)} \Psi_3\,d\mu = 0$.
+\item \emph{Order $m = 2$:} By (25) and $\mathrm{tr}(Q_0) = 0$, $\int q(u)\,d\mu = \frac{1}{3}\mathrm{tr}(Q_0) = 0$ and $\int \sigma(u)^2\,d\mu = \frac{1}{3}\|p\|^2$. Using (43), $\Psi_2 = -\frac{3}{4} q(u) + \frac{9}{4}\sigma(u)^2 - \frac{3}{4}\|p\|^2$, so $\int_{\mathrm{SO}(3)} \Psi_2\,d\mu = 0 + \frac{9}{4}\cdot\frac{1}{3}\|p\|^2 - \frac{3}{4}\|p\|^2 = 0$. (This confirms that the dipole shift $p = C_M - c$ produces zero $O(D^{-1})$ and zero $O(D^{-2})$ displacement.)
+\item \emph{Hexadecapole term at $m = 4$:} By Fubini's theorem and (24), for every $z = y - c$,
+\end{itemize}
+\[
+\int_{\mathrm{SO}(3)} \left(\frac{175}{8}\langle z, u \rangle^4 - \frac{75}{4}\langle z, u \rangle^2 \|z\|^2 + \frac{15}{8}\|z\|^4\right) d\mu
+= \left(\frac{175}{8}\cdot\frac{1}{5} - \frac{75}{4}\cdot\frac{1}{3} + \frac{15}{8}\right)\|z\|^4 = 0,
+\]
+
+since $35/8 - 25/4 + 15/8 = 0$. Thus $\int_{\mathrm{SO}(3)} a_4\,d\mu = 0$.
+\begin{itemize}
+\item \emph{Dipole-octupole coupling at $m = 4$:} Expanding $\frac{3}{4} a_1(g)\langle \mathcal{K}_3(\mathbf{e}, g z), \mathbf{e} \rangle$ minus the transverse pairing $\frac{3}{2}\langle b_1(g), \mathcal{K}_3(\mathbf{e}, g z) - \langle \mathcal{K}_3(\mathbf{e}, g z), \mathbf{e} \rangle \mathbf{e} \rangle$ yields the pointwise kernel
+\end{itemize}
+\begin{equation}\tag{44}
+\phi_{13}(u, z) = \frac{105}{4}\langle p, u \rangle \langle z, u \rangle^3
+- \frac{45}{4}\langle p, u \rangle \langle z, u \rangle \|z\|^2
+- \frac{45}{4}\langle z, u \rangle^2 \langle p, z \rangle
++ \frac{9}{4}\|z\|^2 \langle p, z \rangle.
+\end{equation}
+
+Applying (27) with $(a, b, c, d) = (p, z, z, z)$ yields $\int \langle p, u \rangle \langle z, u \rangle^3\,d\mu = \frac{1}{5}\|z\|^2 \langle p, z \rangle$, while (25) gives $\int \langle p, u \rangle \langle z, u \rangle\,d\mu = \frac{1}{3}\langle p, z \rangle$ and $\int \langle z, u \rangle^2\,d\mu = \frac{1}{3}\|z\|^2$. Hence for every $z \in \mathbb{R}^3$,
+\begin{equation}\tag{45}
+\int_{\mathrm{SO}(3)} \phi_{13}(u, z)\,d\mu
+= \left(\frac{105}{4}\cdot\frac{1}{5} - \frac{45}{4}\cdot\frac{1}{3} - \frac{45}{4}\cdot\frac{1}{3} + \frac{9}{4}\right)\|z\|^2 \langle p, z \rangle = 0,
+\end{equation}
+
+because $21/4 - 15/4 - 15/4 + 9/4 = 0$. By Fubini's theorem, $\int_{\mathrm{SO}(3)} (\frac{3}{4} a_1 a_3 - \frac{3}{2}\langle b_1, b_3 \rangle)\,d\mu = 0$ identically -- every octupole moment of $\rho$ drops out of $c_3(\rho, c)$.
+
+\textbf{Step 5 (Evaluation of $\int \Psi_4\,d\mu = c_3(\rho, c)$ and conclusion).} Substituting $a_1, a_2$ and (43) into the remaining terms of $\Psi_4$ splits them cleanly into three groups:
+\begin{itemize}
+\item \emph{Pure quadrupole:} $\frac{3}{8}(\frac{9}{4} q^2) - \frac{3}{4}(\|Q_0 u\|^2 - q^2) = \frac{51}{32} q(u)^2 - \frac{3}{4}\|Q_0 u\|^2$. By (25) and (27) with $Q_0^{\mathsf{T}} = Q_0$ and $\mathrm{tr}(Q_0) = 0$,
+\end{itemize}
+\[
+\int_{\mathrm{SO}(3)} \|Q_0 u\|^2\,d\mu = \frac{1}{3}\|Q_0\|_F^2, \qquad
+\int_{\mathrm{SO}(3)} q(u)^2\,d\mu = \frac{1}{15}\bigl((\mathrm{tr}\,Q_0)^2 + 2\|Q_0\|_F^2\bigr) = \frac{2}{15}\|Q_0\|_F^2,
+\]
+
+giving $\frac{51}{32}\cdot\frac{2}{15} - \frac{3}{4}\cdot\frac{1}{3} = \frac{17}{80} - \frac{20}{80} = -\frac{3}{80}$ times $\|Q_0\|_F^2$.
+\begin{itemize}
+\item \emph{Dipole-quadrupole:} $-\frac{15}{16}(4\sigma^2)(\frac{3}{2} q) + \frac{15}{8}(\frac{3}{2} q)(\|p\|^2 - \sigma^2) + \frac{15}{4}(-2\sigma)(q\sigma - \tau) = -\frac{255}{16}\sigma(u)^2 q(u) + \frac{15}{2}\sigma(u)\tau(u) + \frac{45}{16}\|p\|^2 q(u)$. By (25) and (27) with $\mathrm{tr}(Q_0) = 0$,
+\end{itemize}
+\[
+\int_{\mathrm{SO}(3)} \sigma(u)\tau(u)\,d\mu = \frac{1}{3}\,p^{\mathsf{T}} Q_0 p, \qquad
+\int_{\mathrm{SO}(3)} \sigma(u)^2 q(u)\,d\mu = \frac{1}{15}\bigl(\|p\|^2\,\mathrm{tr}(Q_0) + 2\,p^{\mathsf{T}} Q_0 p\bigr) = \frac{2}{15}\,p^{\mathsf{T}} Q_0 p,
+\]
+
+and $\int q(u)\,d\mu = 0$, giving $-\frac{255}{16}\cdot\frac{2}{15} + \frac{15}{2}\cdot\frac{1}{3} = -\frac{17}{8} + \frac{20}{8} = +\frac{3}{8}$ times $p^{\mathsf{T}} Q_0 p$.
+\begin{itemize}
+\item \emph{Pure dipole:} $\frac{35}{128}(16\sigma^4) - \frac{105}{32}(4\sigma^2)(\|p\|^2 - \sigma^2) + \frac{21}{32}(\|p\|^2 - \sigma^2)^2 = \frac{581}{32}\sigma(u)^4 - \frac{231}{16}\|p\|^2 \sigma(u)^2 + \frac{21}{32}\|p\|^4$. Integrating with $\int \sigma^4\,d\mu = \frac{1}{5}\|p\|^4$ and $\int \sigma^2\,d\mu = \frac{1}{3}\|p\|^2$ gives $\frac{581}{32}\cdot\frac{1}{5} - \frac{231}{16}\cdot\frac{1}{3} + \frac{21}{32} = \frac{581 - 770 + 105}{160} = -\frac{84}{160} = -\frac{21}{40}$ times $\|p\|^4$.
+\end{itemize}
+
+Summing all three groups yields $\int_{\mathrm{SO}(3)} \Psi_4\,d\mu = -\frac{3}{80}\|Q_0\|_F^2 + \frac{3}{8} p^{\mathsf{T}} Q_0 p - \frac{21}{40}\|p\|^4 = c_3(\rho, c)$ by Step 1. Integrating (42) over $\mathrm{SO}(3)$ and multiplying by $D = t^{-1}$ via (32) yields the first inequality of (38). Since $|c_3(\rho, c)| \le \frac{3}{2} R^4$ and $2 \cdot 10^8 R^5/D^4 \le 5 \cdot 10^6 R^4/D^3$ for $D \ge 40 R$, the triangle inequality and (10) give $\|\langle \mathbf{C}_\rho \rangle_{c, r_0} - c\| = |\Delta| \le 5000002 R^4/D^3$. Multiplying the first bound of (38) by $D^3$ at $r_0 = c - D\mathbf{e}$ (where $\|c - r_0\| = D$) gives (39) as $D \to \infty$. Part (4) follows immediately from (10) and (38) by taking $D_0 > \max(40 R, 4 \cdot 10^8 R^5/|c_3(\rho, c)|)$.
+\end{proof}
+
+\section{Universal Central Attraction and the Sharp 3/32 Repulsion Threshold}
+
+Theorem 3.1 immediately governs the sign of the leading shift across all compactly supported mass distributions in $\mathbb{R}^3$.
+
+\begin{theorem}[Central Attraction and Sharp $3/32$ Repulsion Threshold]
+Let $\rho : \mathbb{R}^3 \to [0, \infty)$ be integrable and vanish outside $B(c, R)$ for some $c \in \mathbb{R}^3$ and $R \in \mathbb{R}$. Then:
+\par\smallskip\noindent{\normalfont 1.} (Universal central attraction.) About the body's own center of mass $C_M(\rho)$,
+\begin{equation}\tag{46}
+c_3\bigl(\rho, C_M(\rho)\bigr) = -\frac{3}{80}\|Q_c\|_F^2 \le 0,
+\end{equation}
+with $c_3(\rho, C_M(\rho)) = 0$ if and only if $Q_c = 0$.
+\par\smallskip\noindent{\normalfont 2.} (Sharp traceless quadratic-form bound.) For every real $3 \times 3$ matrix $Q$ with $\sum_{i=0}^2 Q_{ii} = 0$ and every $p \in \mathbb{R}^3$,
+\begin{equation}\tag{47}
+(p^{\mathsf{T}} Q p)^2 \le \frac{2}{3}\|Q\|_F^2 \|p\|^4.
+\end{equation}
+\par\smallskip\noindent{\normalfont 3.} (Necessary condition for outward shift.) Whenever $c_3(\rho, c) > 0$, one has $Q_c \ne 0$, $C_M(\rho) \ne c$, and
+\begin{equation}\tag{48}
+\|C_M(\rho) - c\|^4 > \frac{3}{32}\|Q_c\|_F^2.
+\end{equation}
+\par\smallskip\noindent{\normalfont 4.} (Algebraic and geometric sharpness.) For every $\kappa > 3/32$: (a) for every nonzero $p_0 \in \mathbb{R}^3$, there exists a nonzero real symmetric traceless $3 \times 3$ matrix $Q$ such that $-\frac{3}{80}\|Q\|_F^2 + \frac{3}{20} p_0^{\mathsf{T}} Q p_0 > 0$ and $\frac{3}{32}\|Q\|_F^2 < \|p_0\|^4 < \kappa \|Q\|_F^2$; and (b) there exists $\lambda \in (3/7, 1)$ such that every eccentric painted ball of Theorem 5.1 with paint-mass fraction $\lambda$ satisfies $c_3(\rho_G, C_{MK}) > 0$ and $\frac{3}{32}\|Q_c(\rho_G)\|_F^2 < \|C_{MG} - C_{MK}\|^4 < \kappa \|Q_c(\rho_G)\|_F^2$.
+\end{theorem}
+
+\begin{proof}
+(1) Setting $c = C_M(\rho)$ makes $p = 0$ in (13), yielding (46); since $\|Q_c\|_F^2 = \sum_{i, j} (Q_c)_{ij}^2 \ge 0$, vanishing holds if and only if every entry $(Q_c)_{ij}$ vanishes.
+
+(2) Define the traceless rank-one deviation matrix $P_{ij} = p_i p_j - \frac{1}{3}\|p\|^2 \delta_{ij}$. Since $\mathrm{tr}(Q) = 0$, we have $\sum_{i, j} Q_{ij} P_{ij} = p^{\mathsf{T}} Q p - \frac{1}{3}\|p\|^2\,\mathrm{tr}(Q) = p^{\mathsf{T}} Q p$. Meanwhile, direct expansion using $\|p\|^2 = p_0^2 + p_1^2 + p_2^2$ gives $\|P\|_F^2 = \|p\|^4 - \frac{2}{3}\|p\|^4 + \frac{3}{9}\|p\|^4 = \frac{2}{3}\|p\|^4$. By the Cauchy-Schwarz inequality on $M_3(\mathbb{R})$, $(p^{\mathsf{T}} Q p)^2 = (\sum_{i, j} Q_{ij} P_{ij})^2 \le \|Q\|_F^2 \|P\|_F^2 = \frac{2}{3}\|Q\|_F^2 \|p\|^4$.
+
+(3) Suppose $c_3(\rho, c) > 0$, that is, $\frac{3}{20} p^{\mathsf{T}} Q_c p > \frac{3}{80}\|Q_c\|_F^2$, or equivalently $4\,p^{\mathsf{T}} Q_c p > \|Q_c\|_F^2$ with $p = C_M(\rho) - c$. If $Q_c = 0$ or $p = 0$, then $p^{\mathsf{T}} Q_c p = 0$, contradicting $4\,p^{\mathsf{T}} Q_c p > 0$. Thus $\|Q_c\|_F^2 > 0$ and $p^{\mathsf{T}} Q_c p > 0$; squaring and applying (47) (since $\mathrm{tr}(Q_c) = 0$) gives
+\[
+\|Q_c\|_F^4 < 16\,(p^{\mathsf{T}} Q_c p)^2 \le \frac{32}{3}\|Q_c\|_F^2 \|p\|^4.
+\]
+
+Dividing by $\frac{32}{3}\|Q_c\|_F^2 > 0$ yields (48).
+
+(4) Let $\kappa > 3/32$, so $6\kappa > 9/16 = (3/4)^2$. Choose $t \in (3/4, 1)$ with $t^2 < 6\kappa$ (for example $t = \frac{1}{2}(3/4 + \min(1, \sqrt{6\kappa}))$). For (a), set $\alpha = t^{-1} \in (1, 4/3)$ and define the uniaxial symmetric traceless matrix $Q_{ij} = \alpha(3(p_0)_i (p_0)_j - \|p_0\|^2 \delta_{ij})$. Then $\|Q\|_F^2 = 6\alpha^2 \|p_0\|^4 > 0$, $p_0^{\mathsf{T}} Q p_0 = 2\alpha \|p_0\|^4$, $-\frac{3}{80}\|Q\|_F^2 + \frac{3}{20} p_0^{\mathsf{T}} Q p_0 = \frac{9}{40}\alpha(\frac{4}{3} - \alpha)\|p_0\|^4 > 0$, and $\|p_0\|^4/\|Q\|_F^2 = (6\alpha^2)^{-1} = t^2/6 \in (3/32, \kappa)$. For (b), set $\lambda = t/(1 + t) \in (3/7, 1)$ (since $t > 3/4$ implies $\lambda > (3/4)/(7/4) = 3/7$). In Theorem 5.1 with $u_0 = a^{-1}(a_0 - c_0)$, $p = \lambda a u_0$ has $\|p\|^4 = \lambda^4 a^4$ while $(Q_c)_{ij} = \lambda(1 - \lambda) a^2 (3(u_0)_i (u_0)_j - \delta_{ij})$ has $\|Q_c\|_F^2 = 6\lambda^2(1 - \lambda)^2 a^4$, giving $\gamma_3(\lambda) > 0$ and $\|p\|^4/\|Q_c\|_F^2 = \lambda^2/(6(1 - \lambda)^2) = t^2/6 \in (3/32, \kappa)$.
+\end{proof}
+
+\section{Eccentric-Core Painted Balls and the 3/7 Phase Transition}
+
+Consider now a ball $K = B(a_0, R_0)$ ($R_0 > 0$) whose substrate density $\rho_K$ is supported in a smaller ball $B(c_0, R_1) \subset K$ ($0 \le R_1$, $R_1 + a \le R_0$) and is radially symmetric about an \emph{eccentric} point $c_0 \ne a_0$, where $a = \|a_0 - c_0\| > 0$. This family achieves two goals simultaneously: before painting, $\mathbf{C}_K(g) = C_{MK} = c_0$ pointwise for every $g \in \mathrm{SO}(3)$ and every exterior $r_0$ (so the baseline premise $\langle \mathbf{C}_K \rangle = C_{MK}$ holds \emph{exactly}, not merely asymptotically); after painting, the uniform paint coat $G \setminus K = B(a_0, R_0 + r) \setminus B(a_0, R_0)$ is a concentric spherical shell centered at $a_0$, so by Theorem 2.2(3) the entire three-dimensional force integral collapses \emph{exactly} -- at all finite $D > R_0 + r + a$ and with zero finite-size shell corrections -- to a two-center gravitational system with masses $(1 - \lambda) M_G$ at $c_0$ and $\lambda M_G$ on the sphere $c_0 + a S^2$.
+
+\begin{theorem}[Eccentric Painted-Ball Phase Transition and Zero-Exception Non-Vanishing]
+Let $a_0, c_0 \in \mathbb{R}^3$ with $a = \|a_0 - c_0\| > 0$, let $R_0 > 0$ and $R_1 \ge 0$ with $R_1 + a \le R_0$, let $G_N > 0$ and $M_{\mathrm{ext}} > 0$, and let $\rho_K : \mathbb{R}^3 \to [0, \infty)$ be integrable with $M_K = \int_{\mathbb{R}^3} \rho_K(x)\,dx > 0$, $\rho_K(x) = 0$ for $\|x - c_0\| > R_1$, and $\rho_K(c_0 + g(x - c_0)) = \rho_K(x)$ for all $g \in \mathrm{SO}(3)$. Let $\mu$ be the normalized Haar probability measure on $\mathrm{SO}(3)$, and define $\gamma_3, \gamma_5$ by (17). Then:
+\par\smallskip\noindent{\normalfont 1.} (Exact unpainted baseline.) $C_{MK} = c_0$, and for every $r_0 \in \mathbb{R}^3$ with $\|c_0 - r_0\| > R_1$, one has $\mathbf{C}_K(g) = c_0$ for all $g \in \mathrm{SO}(3)$, $\langle \mathbf{C}_K \rangle = c_0$, and $\Delta(\rho_K, c_0, r_0) = 0$.
+\par\smallskip\noindent{\normalfont 2.} (Sign transition of $\gamma_3$ and positivity of $\gamma_5(3/7)$.) One has $\gamma_3(\lambda) < 0$ for $0 < \lambda < 3/7$, $\gamma_3(3/7) = 0$, $\gamma_3(\lambda) > 0$ for $3/7 < \lambda < 1$, and $\gamma_5(3/7) = 108/12005 > 0$.
+\par\smallskip\noindent{\normalfont 3.} (Exact sixth-order expansion and zero-exception shift.) For every $r > 0$ and $\rho_p > 0$, set $K = B(a_0, R_0)$, $\rho_G$ as in (2), $M_p = \rho_p \cdot \frac{4}{3}\pi((R_0 + r)^3 - R_0^3)$, and $\lambda = M_p/(M_K + M_p) \in (0, 1)$. Then $G = B(a_0, R_0 + r)$, $C_{MG} = c_0 + \lambda(a_0 - c_0)$, $c_3(\rho_G, c_0) = \gamma_3(\lambda) a^4$, the finite-$D$ estimate (16) holds for all $D = \|c_0 - r_0\| > R_0 + r + a$ with $D \ge 16 a$, and for every $\mathbf{e} \in S^2$,
+\begin{equation}\tag{49}
+\lim_{D \to \infty} D^5 \left(\Delta(\rho_G, c_0, c_0 - D\mathbf{e}) - \frac{\gamma_3(\lambda) a^4}{D^3}\right) = \gamma_5(\lambda) a^6,
+\end{equation}
+and when $\lambda = 3/7$,
+\begin{equation}\tag{50}
+\lim_{D \to \infty} D^5 \bigl(\langle \mathbf{C}_G \rangle_{c_0, c_0 - D\mathbf{e}} - c_0\bigr) = \frac{108}{12005}\,a^6 \mathbf{e}.
+\end{equation}
+In particular, for every $r > 0$ and $\rho_p > 0$, there exists $D_0 > R_0 + r + a$ such that for all $\|c_0 - r_0\| \ge D_0$, $\langle \mathbf{C}_G \rangle \ne C_{MK}$, with $\Delta(\rho_G, c_0, r_0) < 0$ if $\lambda < 3/7$ and $\Delta(\rho_G, c_0, r_0) > 0$ if $\lambda \ge 3/7$.
+\par\smallskip\noindent{\normalfont 4.} (Unique transition thickness.) For every $\rho_p > 0$, there exists a unique $r_* > 0$ satisfying (18), namely $r_* = (R_0^3 + 9 M_K/(16\pi\rho_p))^{1/3} - R_0$, and it is the unique $r > 0$ for which $\lambda = 3/7$.
+\end{theorem}
+
+\begin{proof}
+(1) Reflection $x \mapsto 2 c_0 - x$ shows $\int \rho_K(x)(x - c_0)\,dx = 0$ (as $\rho_K(2 c_0 - x) = \rho_K(x)$ via a half-turn on the orthogonal complement of $x - c_0$), so $C_{MK} = c_0$, and Theorem 2.3(5) gives $\mathbf{C}_K(g) = \langle \mathbf{C}_K \rangle = c_0$ and $\Delta = 0$.
+
+(2) Immediate from (17); at $\lambda = 3/7$,
+\[
+539\left(\frac{3}{7}\right)^3 - 1162\left(\frac{3}{7}\right)^2 + 735\left(\frac{3}{7}\right) - 120
+= \frac{297 - 1494 + 2205 - 840}{7} = \frac{168}{7} = 24,
+\]
+
+whence $\gamma_5(3/7) = \frac{1}{280} \cdot \frac{9}{49} \cdot \frac{4}{7} \cdot 24 = \frac{864}{96040} = \frac{108}{12005} > 0$.
+
+(3) By Theorem 2.1, $G = B(a_0, R_0) \oplus B_r = B(a_0, R_0 + r)$, so $G \setminus K = B(a_0, R_0 + r) \setminus B(a_0, R_0)$ has volume $\frac{4}{3}\pi((R_0 + r)^3 - R_0^3)$, centroid $a_0$ (by reflection $x \mapsto 2 a_0 - x$), and paint mass $M_p > 0$. Hence $M_G = M_K + M_p$, $\lambda \in (0, 1)$, and (23) gives $C_{MG} = c_0 + \lambda(a_0 - c_0)$. Under rotation $g \in \mathrm{SO}(3)$ about $c_0$, $\rho_K$ is unchanged while the annulus $G \setminus K$ maps to $B(a_g, R_0 + r) \setminus B(a_g, R_0)$ centered at $a_g = c_0 + g(a_0 - c_0)$. For $D = \|c_0 - r_0\| > R_0 + r + a$, we have $\|a_g - r_0\| \ge D - a > R_0 + r$ and $D > R_1$, so Theorem 2.2(3) gives the exact two-center force formula
+\begin{equation}\tag{51}
+\mathbf{F}_{\rho_G}(g; c_0, r_0) = M_K\,\mathbf{g}(c_0) + M_p\,\mathbf{g}\bigl(c_0 + g(a_0 - c_0)\bigr).
+\end{equation}
+
+Writing $u_0 = a^{-1}(a_0 - c_0) \in S^2$, $\mathbf{e} = D^{-1}(c_0 - r_0) \in S^2$, $\varepsilon = a/D$, and $t = \langle g u_0, \mathbf{e} \rangle \in [-1, 1]$, dividing (51) by $-G_N M_{\mathrm{ext}} M_G/D^2$ gives
+\begin{equation}\tag{52}
+\mathbf{u}(g) = (1 - \lambda)\mathbf{e} + \lambda\,\frac{\mathbf{e} + \varepsilon g u_0}{(1 + 2\varepsilon t + \varepsilon^2)^{3/2}}.
+\end{equation}
+
+Hence both the radial projection $U_\parallel(t, \varepsilon) = \langle \mathbf{u}(g), \mathbf{e} \rangle$ and the squared norm $1 + W(t, \varepsilon) = \|\mathbf{u}(g)\|^2$ depend on $g$ solely through $t = \langle g u_0, \mathbf{e} \rangle$:
+\[
+\begin{aligned}
+U_\parallel(t, \varepsilon) &= 1 - \lambda + \lambda\,\frac{1 + \varepsilon t}{(1 + 2\varepsilon t + \varepsilon^2)^{3/2}}, \\
+1 + W(t, \varepsilon) &= (1 - \lambda)^2 + 2\lambda(1 - \lambda)\frac{1 + \varepsilon t}{(1 + 2\varepsilon t + \varepsilon^2)^{3/2}} + \frac{\lambda^2}{(1 + 2\varepsilon t + \varepsilon^2)^2}.
+\end{aligned}
+\]
+
+By (32) and the Archimedes law (24),
+\begin{equation}\tag{53}
+\Delta(\rho_G, c_0, r_0) = \frac{D}{2}\int_{-1}^1 \left(\frac{U_\parallel(t, \varepsilon)}{\bigl(1 + W(t, \varepsilon)\bigr)^{3/4}} - 1\right) dt.
+\end{equation}
+
+We expand the integrand of (53) as a power series $\sum_{k=0}^6 S_k(\lambda, t)\varepsilon^k$ with rigorous remainder in the regime $0 \le \varepsilon \le 1/16$ and $|t| \le 1$. Specifically, $(1 + \varepsilon t)(1 + 2\varepsilon t + \varepsilon^2)^{-3/2} = 1 + \sum_{k=1}^6 A_k(t)\varepsilon^k + O(\varepsilon^7)$ with $A_k(t) = -(k + 1) P_k(t)$, while $(1 + 2\varepsilon t + \varepsilon^2)^{-2} = 1 + \sum_{k=1}^6 B_k(t)\varepsilon^k + O(\varepsilon^7)$ with
+\[
+\begin{aligned}
+B_1(t) &= -4 t, & B_2(t) &= 12 t^2 - 2, & B_3(t) &= -32 t^3 + 12 t, \\
+B_4(t) &= 80 t^4 - 48 t^2 + 3, & B_5(t) &= -192 t^5 + 160 t^3 - 20 t, & B_6(t) &= 448 t^6 - 480 t^4 + 108 t^2 - 4.
+\end{aligned}
+\]
+
+Thus $W(t, \varepsilon) = \sum_{k=1}^6 \bigl(2\lambda(1 - \lambda) A_k(t) + \lambda^2 B_k(t)\bigr)\varepsilon^k + O(\varepsilon^7)$ vanishes at $\varepsilon = 0$, and composing with the degree-$6$ binomial polynomial $\sum_{m=0}^6 \binom{-3/4}{m} W^m = 1 - \frac{3}{4} W + \frac{21}{32} W^2 - \frac{77}{128} W^3 + \frac{1155}{2048} W^4 - \frac{4389}{8192} W^5 + \frac{33649}{65536} W^6$, multiplying by $U_\parallel(t, \varepsilon) = 1 + \lambda \sum_{k=1}^6 A_k(t)\varepsilon^k + O(\varepsilon^7)$, and tracking geometric coefficient envelopes $|c_k| \le C \cdot 4^k$ through each truncated Cauchy product gives $\bigl|U_\parallel(1 + W)^{-3/4} - 1 - \sum_{k=0}^6 S_k(\lambda, t)\varepsilon^k\bigr| \le 2 \cdot 10^{11} \varepsilon^7$ uniformly for $\lambda \in [0, 1]$, $|t| \le 1$, and $0 \le \varepsilon \le 1/16$.
+
+Because $A_k(-t) = (-1)^k A_k(t)$ and $B_k(-t) = (-1)^k B_k(t)$, this parity transfers to $S_k(\lambda, -t) = (-1)^k S_k(\lambda, t)$, so $\frac{1}{2}\int_{-1}^1 S_k(\lambda, t)\,dt = 0$ immediately for $k \in \{1, 3, 5\}$, while $S_0(\lambda, t) = 0$. For the even indices $k \in \{2, 4, 6\}$, substituting $\frac{1}{2}\int_{-1}^1 t^{2j}\,dt = 1/(2j + 1)$ into the explicit polynomials $S_2, S_4, S_6$ yields:
+\begin{itemize}
+\item at $k = 2$: $S_2(\lambda, t) = -\frac{3}{4}\lambda(1 - \lambda) + \frac{9}{4}\lambda(1 - \lambda) t^2$, whose average on $[-1, 1]$ is $0$;
+\item at $k = 4$: $\frac{1}{2}\int_{-1}^1 S_4(\lambda, t)\,dt = -\frac{9}{40}\lambda^2 + \frac{3}{4}\lambda^3 - \frac{21}{40}\lambda^4 = \frac{3}{40}\lambda^2(1 - \lambda)(7\lambda - 3) = \gamma_3(\lambda)$;
+\item at $k = 6$: $\frac{1}{2}\int_{-1}^1 S_6(\lambda, t)\,dt = -\frac{3}{7}\lambda^2 + \frac{855}{280}\lambda^3 - \frac{1897}{280}\lambda^4 + \frac{1701}{280}\lambda^5 - \frac{539}{280}\lambda^6 = \gamma_5(\lambda)$.
+\end{itemize}
+
+Integrating the pointwise remainder on $[-1, 1]$ and multiplying by $D$ in (53) proves (16). Comparing $D^3 \Delta(\rho_G, c_0, c_0 - D\mathbf{e}) \to \gamma_3(\lambda) a^4$ with (39) verifies $c_3(\rho_G, c_0) = \gamma_3(\lambda) a^4$ (which also follows directly from (13) using $p = \lambda a u_0$ and $(Q_c)_{ij} = \lambda(1 - \lambda) a^2 (3(u_0)_i (u_0)_j - \delta_{ij})$: $c_3 = \bigl(-\frac{3}{80}\cdot 6\lambda^2(1 - \lambda)^2 + \frac{3}{20}\cdot 2\lambda^3(1 - \lambda)\bigr) a^4 = \gamma_3(\lambda) a^4$). Multiplying (16) by $D^5$ gives (49), and at $\lambda = 3/7$ substituting $\gamma_3(3/7) = 0$ and $\gamma_5(3/7) = 108/12005$ into (10) gives (50). Finally, if $\lambda \ne 3/7$, Theorem 3.1(4) gives $D_0$ with $\Delta < 0$ (for $\lambda < 3/7$) or $\Delta > 0$ (for $\lambda > 3/7$); if $\lambda = 3/7$, choosing $D_0 > \max(R_0 + r + a, 16 a, 4 \cdot 10^{11} a^7/(\frac{108}{12005} a^6))$ in (16) gives $\Delta \ge \frac{54}{12005} a^6/D^5 > 0$, whence $\langle \mathbf{C}_G \rangle \ne c_0 = C_{MK}$ in every case.
+
+(4) The condition $\lambda = 3/7$ is equivalent to $M_p = \frac{3}{4} M_K$, i.e., $\rho_p \cdot \frac{4}{3}\pi((R_0 + r)^3 - R_0^3) = \frac{3}{4} M_K$, which simplifies to (18). Since $x \mapsto (R_0 + x)^3$ is strictly increasing on $(0, \infty)$ from $R_0^3$ to $\infty$, $r_* = (R_0^3 + 9 M_K/(16\pi\rho_p))^{1/3} - R_0$ is the unique positive root.
+\end{proof}
+
+Table 1 records exact rational and decimal values of $\gamma_3(\lambda)$, $\gamma_5(\lambda)$, and the dipole-to-quadrupole ratio $\|p\|^4/\|Q_c\|_F^2 = \lambda^2/(6(1 - \lambda)^2)$ across the thin-paint, critical, and thick-paint regimes. Note that $\gamma_3(\lambda)$ achieves its unique interior minimum at $\lambda_- = (15 - \sqrt{57})/28 \approx 0.266077$ (where $\gamma_3(\lambda_-) \approx -0.004433$) and its unique interior maximum at $\lambda_+ = (15 + \sqrt{57})/28 \approx 0.805351$ (where $\gamma_3(\lambda_+) \approx +0.024973$), while $\gamma_5(\lambda)$ stays strictly positive across the entire critical window around $\lambda_* = 3/7$.
+
+\begin{table}[htbp]
+\centering
+\caption{Leading radial shift coefficients $\gamma_3(\lambda)$ and $\gamma_5(\lambda)$, together with the dipole-quadrupole ratio $\|p\|^4/\|Q_c\|_F^2$, for the eccentric painted ball across $\lambda \in (0, 1)$.}
+\label{tab:t1}
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}rrrrrrl@{}}
+\toprule
+$\lambda$ & $\gamma_3(\lambda)$ exact & $\gamma_3(\lambda)$ decimal & $\gamma_5(\lambda)$ exact & $\gamma_5(\lambda)$ decimal & $\|p\|^4/\|Q_c\|_F^2$ & Shift direction \\
+\midrule
+$1/10$ & $-621/400000$ & $-0.00155250$ & $-518229/280000000$ & $-0.00185082$ & $1/486$ & Toward $r_0$ ($D^{-3}$) \\
+$1/4$ & $-9/2048$ & $-0.00439453$ & $-87/1146880$ & $-0.00007586$ & $1/54$ & Toward $r_0$ ($D^{-3}$) \\
+$2/7$ & $-3/686$ & $-0.00437318$ & $27/16807$ & $+0.00160647$ & $2/75$ & Toward $r_0$ ($D^{-3}$) \\
+$3/7$ & $0$ & $+0.00000000$ & $108/12005$ & $+0.00899625$ & $3/32$ & Away from $r_0$ ($D^{-5}$) \\
+$1/2$ & $3/640$ & $+0.00468750$ & $39/3584$ & $+0.01088170$ & $1/6$ & Away from $r_0$ ($D^{-3}$) \\
+$3/4$ & $243/10240$ & $+0.02373047$ & $2889/1146880$ & $+0.00251901$ & $3/2$ & Away from $r_0$ ($D^{-3}$) \\
+$9/10$ & $8019/400000$ & $+0.02004750$ & $-549909/280000000$ & $-0.00196396$ & $27/2$ & Away from $r_0$ ($D^{-3}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Uniform Painted Hemisphere and Steiner-Point Drift}
+
+Whereas Theorem 5.1 exploits an inhomogeneous density inside a symmetric ball, our next theorem analyzes a \emph{completely homogeneous} non-centrally-symmetric convex body coated with paint of the \emph{same} constant density $\rho_0 > 0$: the closed upper unit hemisphere
+\begin{equation}\tag{54}
+K_{\mathrm{hemi}} = \{x \in \mathbb{R}^3 : \|x\| \le 1,\, x_2 \ge 0\}, \qquad
+\rho_K = \rho_0\,\mathbf{1}_{K_{\mathrm{hemi}}}, \qquad
+\rho_{G_r} = \rho_0\,\mathbf{1}_{G_r},
+\end{equation}
+
+where $G_r = K_{\mathrm{hemi}} \oplus B_r$ is the parallel body of radius $r > 0$. By Steiner's polynomial formula for parallel convex bodies \cite{BonnesenFenchel1934,Schneider2014}, $\mathrm{vol}(G_r)$ and $\int_{G_r} x\,dx$ are cubic polynomials in $r$ whose leading-coefficient ratio converges to the \emph{Steiner point} \cite{Schneider1971,Schneider2014}
+\begin{equation}\tag{55}
+s(K) = 3\int_{\mathrm{SO}(3)} h_K(g e_2)(g e_2)\,d\mu(g), \qquad
+h_K(u) = \sup_{x \in K} \langle x, u \rangle.
+\end{equation}
+
+Even as $r \to \infty$, when $G_r$ rounds out asymptotically into a ball of radius $r$, its non-spherical equator-torus collar of radius $1 + \sqrt{r^2 - x_2^2}$ produces a linearly growing oblate quadrupole $q_c(r) \sim -(3\pi/64) r$ and therefore a quadratically growing inward shift coefficient $c_3(\rho_{G_r}, C_{MK}) \sim -(81\pi^2/163840) r^2$.
+
+\begin{theorem}[Uniform Painted Hemisphere and Steiner-Point Limit]
+Let $\rho_0 > 0$, $G_N > 0$, $M_{\mathrm{ext}} > 0$, and let $\mu$ be the normalized Haar probability measure on $\mathrm{SO}(3)$. Define $K_{\mathrm{hemi}}, \rho_K, \rho_{G_r}$ by (54), $V(r), M(r)$ by (20), and $q_c(r)$ by (21). Then:
+\par\smallskip\noindent{\normalfont 1.} (Unpainted hemisphere.) $K_{\mathrm{hemi}}$ is compact and convex with nonempty interior, $\mathrm{vol}(K_{\mathrm{hemi}}) = \frac{2}{3}\pi$, $C_{MK} = \frac{3}{8} e_2$, $s(K_{\mathrm{hemi}}) = \frac{1}{4} e_2$, $q_c(0) = -\frac{9}{64}$, and $c_3(\rho_K, C_{MK}) = -\frac{729}{163840}$.
+\par\smallskip\noindent{\normalfont 2.} (Exact Steiner polynomials and monotone drift to the Steiner point.) For every $r \ge 0$, (19) holds; $c_z(r) = M(r)/V(r)$ is strictly decreasing on $[0, \infty)$, satisfies $\frac{1}{4} < c_z(r) < \frac{3}{8}$ for all $r > 0$, and satisfies $\lim_{r \to \infty} \mathrm{cent}(G_r) = s(K_{\mathrm{hemi}}) = \frac{1}{4} e_2$.
+\par\smallskip\noindent{\normalfont 3.} (Exact oblate quadrupole and strict shift amplification.) For every $r > 0$, $C_{M G_r} = c_z(r) e_2$, $Q_c(\rho_{G_r}) = \mathrm{diag}(-q_c(r), -q_c(r), 2 q_c(r))$, $q_c(r) < -\frac{9}{64}$, and (22) holds. Consequently, there exists $D_0 > 1 + r + \frac{3}{8}$ such that for all $\|C_{MK} - r_0\| \ge D_0$,
+\begin{equation}\tag{56}
+\langle \mathbf{C}_K \rangle \ne C_{MK}, \qquad
+\langle \mathbf{C}_{G_r} \rangle \ne C_{MK}, \qquad
+\langle \mathbf{C}_{G_r} \rangle \ne \langle \mathbf{C}_K \rangle,
+\end{equation}
+with $\Delta(\rho_{G_r}, C_{MK}, r_0) < \Delta(\rho_K, C_{MK}, r_0) < 0$.
+\par\smallskip\noindent{\normalfont 4.} (Quadratic thick-coat scaling.) $\lim_{r \to \infty} r^{-2} c_3(\rho_{G_r}, C_{MK}) = -\frac{81\pi^2}{163840}$.
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1 (Horizontal cross-sections of $G_r$).} Convexity and compactness of $K_{\mathrm{hemi}}$ are clear, and $B^\circ(\frac{1}{2} e_2, \frac{1}{4}) \subset K_{\mathrm{hemi}}$. For any $r \ge 0$ (including $r = 0$, where $G_0 = K_{\mathrm{hemi}}$), we claim that $x \in G_r$ if and only if $x_2 \in [-r, 1 + r]$ and $x_0^2 + x_1^2 \le R_r(x_2)^2$, where
+\begin{equation}\tag{57}
+R_r(z) = \begin{cases}
+\sqrt{(1 + r)^2 - z^2}, & 0 \le z \le 1 + r, \\
+1 + \sqrt{r^2 - z^2}, & -r \le z < 0.
+\end{cases}
+\end{equation}
+
+Indeed, if $x = y + w$ with $\|y\| \le 1$, $y_2 \ge 0$, and $\|w\| \le r$: when $x_2 \ge 0$, $\|x\| \le 1 + r$ gives $x_2 \le 1 + r$ and $x_0^2 + x_1^2 \le (1 + r)^2 - x_2^2$; when $x_2 < 0$, we have $w_2 = x_2 - y_2 \le x_2 < 0$, so $x_2^2 \le w_2^2 \le r^2$ (giving $x_2 \ge -r$), $w_0^2 + w_1^2 \le r^2 - x_2^2$, $y_0^2 + y_1^2 \le 1$, and $\sqrt{x_0^2 + x_1^2} \le \sqrt{y_0^2 + y_1^2} + \sqrt{w_0^2 + w_1^2} \le 1 + \sqrt{r^2 - x_2^2}$. Conversely, if $0 \le x_2 \le 1 + r$ and $\|x\| \le 1 + r$, write $x = (1 + r)^{-1} x + r(1 + r)^{-1} x \in K_{\mathrm{hemi}} \oplus B_r$; if $-r \le x_2 < 0$ and $\sigma = \sqrt{x_0^2 + x_1^2} \le 1 + \sqrt{r^2 - x_2^2}$, write $x = (x_0, x_1, 0) + (0, 0, x_2)$ when $\sigma \le 1$, and $x = (\sigma^{-1} x_0, \sigma^{-1} x_1, 0) + ((1 - \sigma^{-1})x_0, (1 - \sigma^{-1})x_1, x_2)$ when $\sigma > 1$, noting that $(\sigma - 1)^2 + x_2^2 \le (r^2 - x_2^2) + x_2^2 = r^2$.
+
+\textbf{Step 2 (Exact volume, centroid, and central quadrupole).} On the planar disk $D_2(R) = \{(u, v) \in \mathbb{R}^2 : u^2 + v^2 \le R^2\}$ ($R \ge 0$), polar coordinates and reflection/swap symmetries give $\int_{D_2(R)} 1 = \pi R^2$, $\int_{D_2(R)} (u^2 + v^2) = \frac{\pi}{2} R^4$, $\int_{D_2(R)} u^2 = \int_{D_2(R)} v^2 = \frac{\pi}{4} R^4$, and $\int_{D_2(R)} u = \int_{D_2(R)} v = \int_{D_2(R)} u v = 0$. The trigonometric substitution $s = r\sin\theta$ ($\theta \in [0, \pi/2]$) gives the three semicircle moments
+\begin{equation}\tag{58}
+\int_0^r \sqrt{r^2 - s^2}\,ds = \frac{\pi}{4} r^2, \qquad
+\int_0^r s\sqrt{r^2 - s^2}\,ds = \frac{1}{3} r^3, \qquad
+\int_0^r s^2\sqrt{r^2 - s^2}\,ds = \frac{\pi}{16} r^4.
+\end{equation}
+
+(At $r = 1$, comparing $1 - s^2 \le \sqrt{1 - s^2} \le 1 - s^2/2$ on $[0, 1]$ also provides the elementary enclosure $8/3 \le \pi \le 10/3$.) Splitting $\int_{G_r}$ by Fubini's theorem into the upper cap $z \in [0, 1 + r]$ and the lower collar $z = -s$, $s \in [0, r]$:
+\begin{itemize}
+\item \emph{Volume:} $\int_0^{1+r} \pi((1 + r)^2 - z^2)\,dz = \frac{2\pi}{3}(1 + r)^3$, and $\int_0^r \pi(1 + \sqrt{r^2 - s^2})^2\,ds = \pi(r + \frac{\pi}{2} r^2 + \frac{2}{3} r^3)$ by (58); summing yields $\mathrm{vol}(G_r) = \pi V(r)$.
+\item \emph{First moment:} $\int_{G_r} x_0\,dx = \int_{G_r} x_1\,dx = 0$ by disk oddness, while $\int_0^{1+r} \pi z((1 + r)^2 - z^2)\,dz = \frac{\pi}{4}(1 + r)^4$ and $\int_0^r (-\pi s)(1 + \sqrt{r^2 - s^2})^2\,ds = -\pi(\frac{1}{2} r^2 + \frac{2}{3} r^3 + \frac{1}{4} r^4)$ by (58). The quartic terms $\pm \frac{\pi}{4} r^4$ cancel, giving $\int_{G_r} x_2\,dx = \pi M(r)$ and $\mathrm{cent}(G_r) = (M(r)/V(r)) e_2 = C_{M G_r}$.
+\item \emph{Quadrupole tensor:} On each slice $D_2(R)$ at height $z$, $\int_{D_2(R)} (3 z^2 - (u^2 + v^2 + z^2)) = \pi(2 z^2 R^2 - \frac{1}{2} R^4)$, while $\int_{D_2(R)} (3 u^2 - (u^2 + v^2 + z^2)) = \int_{D_2(R)} (3 v^2 - (u^2 + v^2 + z^2)) = -\frac{1}{2}\pi(2 z^2 R^2 - \frac{1}{2} R^4)$ and all off-diagonal integrals vanish. Over the upper hemisphere $z \in [0, A]$ ($A = 1 + r$), $\int_0^A (2 z^2(A^2 - z^2) - \frac{1}{2}(A^2 - z^2)^2)\,dz = (\frac{4}{15} - \frac{4}{15}) A^5 = 0$ by spherical symmetry. Over the lower collar $z = -s$ ($s \in [0, r]$), setting $u = \sqrt{r^2 - s^2}$,
+\end{itemize}
+\[
+2 s^2(1 + u)^2 - \frac{1}{2}(1 + u)^4
+= \left(-\frac{1}{2} - 3 r^2 - \frac{1}{2} r^4\right) + (5 + 3 r^2) s^2 - \frac{5}{2} s^4
++ (-2 - 2 r^2) u + 6 s^2 u.
+\]
+
+Integrating from $0$ to $r$ via (58) (the $r^5$ terms $(-\frac{1}{2} + 1 - \frac{1}{2}) r^5$ cancel) yields $-2 L(r)$ with $L(r) = \frac{1}{4} r + \frac{\pi}{4} r^2 + \frac{2}{3} r^3 + \frac{\pi}{16} r^4$. Thus $Q(\rho_{G_r}, 0) = \mathrm{diag}(L(r)/V(r), L(r)/V(r), -2 L(r)/V(r))$, and subtracting $3 c_z(r)^2 e_2 e_2^{\mathsf{T}} - c_z(r)^2 I_3$ via (40) gives $Q_c(\rho_{G_r}) = \mathrm{diag}(-q_c(r), -q_c(r), 2 q_c(r))$ with $q_c(r) = -L(r)/V(r) - c_z(r)^2$.
+
+At $r = 0$, $V(0) = 2/3$, $M(0) = 1/4$, $c_z(0) = 3/8$, $L(0) = 0$, $q_c(0) = -9/64$, and $c_3(\rho_K, C_{MK}) = -\frac{3}{80} \cdot 6(-9/64)^2 = -\frac{729}{163840}$.
+
+\textbf{Step 3 (Monotonicity and Steiner point).} For $0 \le r_1 < r_2$, direct polynomial factorization yields
+\[
+\begin{aligned}
+M(r_1)V(r_2) - M(r_2)V(r_1) &= (r_2 - r_1)\biggl[\frac{1}{12} + \left(\frac{\pi}{8} - \frac{1}{6}\right)(r_1 + r_2)
++ \frac{1}{9}(r_1^2 + r_1 r_2 + r_2^2) \\
+&\quad + \left(\frac{\pi}{2} - 1\right) r_1 r_2 + \frac{1}{3} r_1 r_2(r_1 + r_2)
++ \left(\frac{2}{3} - \frac{\pi}{6}\right) r_1^2 r_2^2\biggr] > 0,
+\end{aligned}
+\]
+
+because $8/3 \le \pi \le 10/3$ implies $\pi/8 - 1/6 \ge 1/6 > 0$, $\pi/2 - 1 \ge 1/3 > 0$, and $2/3 - \pi/6 \ge 1/9 > 0$. Dividing by $V(r_1) V(r_2) > 0$ proves $c_z(r_2) < c_z(r_1)$. Moreover, $M(r) - \frac{1}{4} V(r) = \frac{1}{12} + \frac{1}{4} r + (\frac{1}{2} - \frac{\pi}{8}) r^2 > 0$ (as $\frac{1}{2} - \frac{\pi}{8} \ge \frac{1}{12} > 0$), so $\frac{1}{4} < c_z(r) < \frac{3}{8}$ for all $r > 0$, and $\lim_{r \to \infty} c_z(r) = (1/3)/(4/3) = 1/4$. For any $u \in S^2$, $h_{K_{\mathrm{hemi}}}(u) = 1$ if $u_2 \ge 0$ (attained at $x = u$) and $h_{K_{\mathrm{hemi}}}(u) = \sqrt{1 - u_2^2}$ if $u_2 < 0$ (attained on the equator $x_2 = 0$). In (55), the $e_0$ and $e_1$ components of $s(K_{\mathrm{hemi}})$ vanish by left invariance under the half-turn about $e_2$, while the $e_2$ component equals, by (24) and (58),
+\[
+3 \cdot \frac{1}{2}\left(\int_{-1}^0 t\sqrt{1 - t^2}\,dt + \int_0^1 t\,dt\right)
+= \frac{3}{2}\left(-\frac{1}{3} + \frac{1}{2}\right) = \frac{1}{4},
+\]
+
+proving $s(K_{\mathrm{hemi}}) = \frac{1}{4} e_2 = \lim_{r \to \infty} \mathrm{cent}(G_r)$.
+
+\textbf{Step 4 (Strict shift amplification and $r \to \infty$ asymptotics).} For $r > 0$, rewriting $q_c(r) < -9/64$ as $(L(r) V(r) + M(r)^2) - \frac{9}{64} V(r)^2 > 0$, every coefficient of this degree-$7$ polynomial is manifestly positive:
+\[
+\begin{aligned}
+L(r) V(r) + M(r)^2 - \frac{9}{64} V(r)^2
+&= \frac{5}{48} r + \left(\frac{39}{64} + \frac{7\pi}{96}\right) r^2
++ \left(\frac{169}{144} + \frac{29\pi}{64}\right) r^3
++ \left(\frac{37}{16} + \frac{25\pi}{96} + \frac{23\pi^2}{256}\right) r^4 \\
+&\quad + \left(\frac{5}{4} + \frac{2\pi}{3}\right) r^5
++ \left(\frac{3}{4} + \frac{\pi}{8} + \frac{\pi^2}{32}\right) r^6 + \frac{\pi}{12} r^7 > 0.
+\end{aligned}
+\]
+
+Thus $q_c(r) < -9/64 < 0$ and $q_c(r)^2 > (9/64)^2$. Since $\|Q_c(\rho_{G_r})\|_F^2 = 6 q_c(r)^2$ and $p^{\mathsf{T}} Q_c(\rho_{G_r}) p = 2 q_c(r)(c_z(r) - 3/8)^2$ for $p = (c_z(r) - 3/8) e_2$, (13) produces (22): both terms of $c_3(\rho_{G_r}, C_{MK})$ are strictly negative (the oblate quadrupole term alone is strictly below $-729/163840$, and the dipole-quadrupole coupling reinforces inward attraction because $p$ lies along the oblate symmetry axis $e_2$). Applying (38) to both $\rho_K$ and $\rho_{G_r}$ with positive gap $\delta(r) = -729/163840 - c_3(\rho_{G_r}, C_{MK}) > 0$ yields $D_0$ giving $\Delta(\rho_{G_r}, C_{MK}, r_0) < \Delta(\rho_K, C_{MK}, r_0) < 0$ and (56). Finally, as $r \to \infty$, $L(r)/r^4 \to \pi/16$ and $V(r)/r^3 \to 4/3$, so $q_c(r)/r \to -(\pi/16)/(4/3) = -3\pi/64$, while $(c_z(r) - 3/8)^2/r \to 0$; dividing (22) by $r^2$ gives $\lim_{r \to \infty} r^{-2} c_3(\rho_{G_r}, C_{MK}) = -\frac{9}{40}(-3\pi/64)^2 = -81\pi^2/163840$.
+\end{proof}
+
+Table 2 illustrates the monotone centroid drift $c_z(r) : 3/8 \to 1/4$, the linear growth of $|q_c(r)|$, and the quadratic growth of $|c_3(\rho_{G_r}, C_{MK})|$ for the uniform parallel hemisphere.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact reduced volume $V(r) = \mathrm{vol}(G_r)/\pi$, centroid height $c_z(r)$, central quadrupole $q_c(r)$, and leading radial shift $c_3(\rho_{G_r}, C_{MK})$ for the parallel hemisphere $G_r$.}
+\label{tab:t2}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$r$ & $V(r) = \mathrm{vol}(G_r)/\pi$ & $c_z(r) = M(r)/V(r)$ & $q_c(r)$ & $c_3(\rho_{G_r}, C_{MK})$ \\
+\midrule
+$0$ & $0.666667$ & $0.375000$ & $-0.140625$ & $-0.00444946$ \\
+$1/4$ & $1.660675$ & $0.341854$ & $-0.190793$ & $-0.00825329$ \\
+$1/2$ & $3.226032$ & $0.322894$ & $-0.233507$ & $-0.01245849$ \\
+$1$ & $8.570796$ & $0.301411$ & $-0.312347$ & $-0.02245854$ \\
+$2$ & $31.616519$ & $0.282026$ & $-0.462772$ & $-0.04938567$ \\
+$5$ & $271.603242$ & $0.264786$ & $-0.905657$ & $-0.18784846$ \\
+$10$ & $1721.079633$ & $0.257736$ & $-1.641719$ & $-0.61320182$ \\
+$r \to \infty$ & $(4/3) r^3$ & $1/4 = 0.250000$ & $-(3\pi/64) r \approx -0.147262 r$ & $-(81\pi^2/163840) r^2 \approx -0.00487938 r^2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Complete Negative Resolution Across All Density Regimes}
+
+A natural question left open by the bare eccentric-core construction $\rho_K = \rho_1\,\mathbf{1}_{B(c_0, R_1)}$ on $K = B(a_0, R_0)$ is whether the negative answer could be an artifact of allowing $\rho_K$ to vanish on $K \setminus B(c_0, R_1)$. Using a mass-zero zero-exterior-field concentric shell difference inside $K$, we show that even requiring $\rho_K(x) \ge 1$ at \emph{every} point $x \in K$, together with \emph{exact} pointwise and averaged unpainted invariance $\mathbf{C}_K(g) = \langle \mathbf{C}_K \rangle = C_{MK}$ at all exterior distances, still yields $\langle \mathbf{C}_G \rangle \ne C_{MK}$ for \emph{every} $r > 0$ and \emph{every} $\rho_p > 0$ and exhibits all three shift regimes.
+
+\begin{theorem}[Complete Negative Resolution of the Spray-Paint Problem]
+Let $G_N > 0$, $M_{\mathrm{ext}} > 0$, and let $\mu$ be the normalized Haar probability measure on $\mathrm{SO}(3)$.
+\par\smallskip\noindent{\normalfont 1.} (Everywhere-strictly-positive substrate density with exact unpainted invariance.) Set $a_0 = e_0 = (1, 0, 0)$, $K = B(a_0, 4)$, and
+\begin{equation}\tag{59}
+\rho_K(x) = 9\,\mathbf{1}_{B(0, 3)}(x) + \mathbf{1}_{B(a_0, 4)}(x) - 8\,\mathbf{1}_{B(a_0, 2)}(x).
+\end{equation}
+Then $K$ is compact and convex with nonempty interior; $\rho_K$ is integrable, satisfies $\rho_K(x) \ge 1$ for every $x \in K$ and $\rho_K(x) = 0$ for every $x \notin K$, and has total mass $M_K = 324\pi > 0$ and center of mass $C_{MK} = 0$. For every $r_0 \in \mathbb{R}^3$ with $\|r_0\| > 5$, $\mathbf{C}_K(g) = 0 = C_{MK}$ for every $g \in \mathrm{SO}(3)$ and $\langle \mathbf{C}_K \rangle = 0 = C_{MK}$. Yet for every coat thickness $r > 0$ and every paint density $\rho_p > 0$, defining $r_* > 0$ by $(4 + r_*)^3 = 64 + 729/(4\rho_p)$, there exists $D_0 > 5 + r$ such that for all $\|r_0\| \ge D_0$: every $x \in G$ satisfies $\|x - C_{MK}\| < \|r_0 - C_{MK}\|$, every $g \in \mathrm{SO}(3)$ admits a unique effective center of gravity $\mathbf{C}_G(g)$ satisfying (5), and $\langle \mathbf{C}_G \rangle \ne C_{MK}$, with $\Delta(\rho_G, C_{MK}, r_0) < 0$ if $r < r_*$, $\Delta(\rho_G, C_{MK}, r_0) > 0$ if $r \ge r_*$, and $\lim_{D \to \infty} D^5 \langle \mathbf{C}_G \rangle_{0, -D\mathbf{e}} = \frac{108}{12005}\mathbf{e}$ when $r = r_*$.
+\par\smallskip\noindent{\normalfont 2.} (Constant-density convex body.) For every $\rho_0 > 0$ and $r > 0$, $K = K_{\mathrm{hemi}}$ with constant density $\rho_K(x) = \rho_0$ on $K$ and matching paint density $\rho_p = \rho_0$ is compact and convex with nonempty interior, and admits $D_0 > 1 + r + \frac{3}{8}$ such that $\langle \mathbf{C}_K \rangle \ne C_{MK}$, $\langle \mathbf{C}_G \rangle \ne C_{MK}$, and $\langle \mathbf{C}_G \rangle \ne \langle \mathbf{C}_K \rangle$ for all $\|C_{MK} - r_0\| \ge D_0$.
+\end{theorem}
+
+\begin{proof}
+(1) Since $\|a_0\| = 1$, the triangle inequality gives the nested inclusions $B(a_0, 2) \subset B(0, 3) \subset B(a_0, 4) = K$. Thus $\rho_K(x) = 0$ for $x \notin K$, whereas for $x \in K$: if $x \in B(a_0, 2)$, then $x \in B(0, 3)$ and $\rho_K(x) = 9 + 1 - 8 = 2 \ge 1$; if $x \in B(0, 3) \setminus B(a_0, 2)$, then $\rho_K(x) = 9 + 1 = 10 \ge 1$; if $x \in K \setminus B(0, 3)$, then $x \notin B(a_0, 2)$ and $\rho_K(x) = 1 \ge 1$. Write $\rho_K = \rho_K^{(0)} + \psi_{a_0}$ with $\rho_K^{(0)} = 9\,\mathbf{1}_{B(0, 3)}$ and $\psi_a = \mathbf{1}_{B(a, 4)} - 8\,\mathbf{1}_{B(a, 2)}$. For every $a \in \mathbb{R}^3$, $\psi_a$ is integrable, vanishes outside $B(a, 4)$, is $\mathrm{SO}(3)$-invariant about $a$, and satisfies
+\[
+\int_{\mathbb{R}^3} \psi_a(x)\,dx = \frac{4}{3}\pi(4^3 - 8 \cdot 2^3) = 0, \qquad
+\int_{\mathbb{R}^3} \psi_a(x) x\,dx = \frac{4}{3}\pi(4^3 - 8 \cdot 2^3) a = 0,
+\]
+
+and hence, by the signed radial Newton shell theorem in Theorem 2.2(3), $\int_{\mathbb{R}^3} \psi_a(x)\mathbf{g}(x)\,dx = 0$ whenever $\|a - r_0\| > 4$. Therefore $M_K = \int \rho_K^{(0)} = 9 \cdot \frac{4}{3}\pi \cdot 27 = 324\pi$ and $C_{MK} = C_M(\rho_K^{(0)}) = 0$. Moreover, under any $g \in \mathrm{SO}(3)$ acting about $0$, $\psi_{a_0}^{(g, 0)} = \psi_{g a_0}$, and whenever $\|r_0\| > 5$ we have $\|g a_0 - r_0\| \ge \|r_0\| - 1 > 4$, so $\int \psi_{a_0}^{(g, 0)}(x)\mathbf{g}(x)\,dx = 0$. Consequently:
+\begin{itemize}
+\item $\mathbf{F}_{\rho_K}(g; 0, r_0) = \mathbf{F}_{\rho_K^{(0)}}(g; 0, r_0)$ and $M_K = M(\rho_K^{(0)})$, so $\mathbf{C}_K(g) = \mathbf{C}_{\rho_K^{(0)}}(g) = 0$ and $\langle \mathbf{C}_K \rangle = 0$ for all $\|r_0\| > 5$;
+\item for every $r > 0$ and $\rho_p > 0$, $\rho_G = \rho_G^{(0)} + \psi_{a_0}$ where $\rho_G^{(0)}$ is the painted density of $(K, \rho_K^{(0)})$, so $M_G = M(\rho_G^{(0)})$, $\mathbf{F}_{\rho_G}(g; 0, r_0) = \mathbf{F}_{\rho_G^{(0)}}(g; 0, r_0)$, $\mathbf{C}_G(g) = \mathbf{C}_{\rho_G^{(0)}}(g)$, $\langle \mathbf{C}_G \rangle = \langle \mathbf{C}_{\rho_G^{(0)}} \rangle$, and $\Delta(\rho_G, 0, r_0) = \Delta(\rho_G^{(0)}, 0, r_0)$ for all $\|r_0\| > 5 + r$.
+\end{itemize}
+
+Applying Theorem 5.1 to $\rho_K^{(0)}$ on $B(a_0, 4)$ (with $R_0 = 4$, $R_1 = 3$, $a = 1$, $M_K = 324\pi$, so $R_0^3 + 9 M_K/(16\pi\rho_p) = 64 + 729/(4\rho_p)$, and strict monotonicity of $\lambda(r)$ in $r$) together with Theorem 2.3(2) yields all claims of (1). In particular, setting $G_N = M_{\mathrm{ext}} = r = \rho_p = 1$ and $r_0 = -D_0 e_0$ furnishes an explicit strictly-positive-density counterexample (with $\lambda = 61/(243 + 61) = 61/304 < 3/7$, shifting $\langle \mathbf{C}_G \rangle$ strictly toward $r_0$; taking $\rho_p = 5$ instead gives $\lambda = 305/548 > 3/7$, shifting $\langle \mathbf{C}_G \rangle$ strictly away from $r_0$; and taking $\rho_p = 729/244$ gives $r_* = 1$ and $\lambda = 3/7$). Part (2) is immediate from Theorem 6.1(3).
+\end{proof}
+
+\emph{Summary of answer to all three questions of \cite{ElGhazal2026}.} No: uniformly spray painting a rigid convex body $K \subset \mathbb{R}^3$ does not preserve $\langle \mathbf{C}_G \rangle = C_{MK}$ when averaged over $\mathrm{SO}(3)$ about $C_{MK}$ (unless the painted distribution has vanishing quadrupole-dipole moments to all orders, as for a ball with density radial about $C_{MK}$). At distance $D = \|C_{MK} - r_0\| \gg \sup_{x \in G} \|x - C_{MK}\|$ from the external Newtonian source $r_0$, with $\mathbf{e} = D^{-1}(C_{MK} - r_0)$:
+\begin{itemize}
+\item the signed displacement from $C_{MK}$ is radial, $\langle \mathbf{C}_G \rangle - C_{MK} = \Delta\,\mathbf{e}$ with $\Delta = c_3(\rho_G, C_{MK}) D^{-3} + O(D^{-4})$ and $c_3(\rho_G, C_{MK}) = -\frac{3}{80}\|Q_c(\rho_G)\|_F^2 + \frac{3}{20}(C_{MG} - C_{MK})^{\mathsf{T}} Q_c(\rho_G)(C_{MG} - C_{MK})$ (hence $\|\langle \mathbf{C}_G \rangle - C_{MK}\| = |c_3(\rho_G, C_{MK})| D^{-3} + O(D^{-4})$, or $\frac{108}{12005} a^6 D^{-5} + O(D^{-6})$ at the critical eccentric painted ball $\lambda = 3/7$);
+\item the exact distance from the new center of mass $C_{MG}$ is $\|\langle \mathbf{C}_G \rangle - C_{MG}\| = \|\Delta\,\mathbf{e} - (C_{MG} - C_{MK})\| = \bigl(\|C_{MG} - C_{MK}\|^2 - 2\Delta\langle C_{MG} - C_{MK}, \mathbf{e} \rangle + \Delta^2\bigr)^{1/2}$, where $C_{MG} - C_{MK} = (M_p/M_G)(\mathrm{cent}(G \setminus K) - C_{MK})$.
+\end{itemize}
+
+\section{Formal Verification in Lean 4}
+
+Every definition, lemma, numerical constant, integral identity, and theorem in this paper has been formalized and machine-verified in Lean 4 using the mathlib library \cite{Mathlib2020} in the standalone module {\normalfont\texttt{Mathoverflow516065.\allowbreak{}lean}}. The file imports only the single fine-grained mathlib module {\normalfont\texttt{Mathlib.\allowbreak{}MeasureTheory.\allowbreak{}Measure.\allowbreak{}Lebesgue.\allowbreak{}VolumeOfBalls}}, contains no incomplete proofs, custom axioms, or boolean-reflection tactics, and compiles with zero warnings under the strict standard linter suite.
+
+In namespace {\normalfont\texttt{Mathoverflow516065}} ({\normalfont\texttt{\#L37}}), the specification layer ({\normalfont\texttt{\#L40}}--{\normalfont\texttt{\#L181}}) defines the Euclidean and parallel-body primitives {\normalfont\texttt{Vec3}}, {\normalfont\texttt{SO3}}, {\normalfont\texttt{rotVec}}, {\normalfont\texttt{minkowskiSum}}, {\normalfont\texttt{paintBody}}, {\normalfont\texttt{paintDensity}}, {\normalfont\texttt{totalMass}}, the barycenter map {\normalfont\texttt{centerOfMass}}, and the uniform centroid {\normalfont\texttt{setCentroid}}; the Newtonian force operators {\normalfont\texttt{newtonField}}, {\normalfont\texttt{newtonFieldInv}}, {\normalfont\texttt{rotatedDensity}}, {\normalfont\texttt{rotatedForce}}, the predicate {\normalfont\texttt{IsEffCenterOfGravity}}, and the maps {\normalfont\texttt{effCenterOfGravity}}, {\normalfont\texttt{avgCenterOfGravity}}, {\normalfont\texttt{outwardUnit}}, and {\normalfont\texttt{radialShift}}; the multipole invariants {\normalfont\texttt{quadrupoleTensor}}, its shifted form {\normalfont\texttt{centralQuadrupole}}, the invariants {\normalfont\texttt{frobNormSq}} and {\normalfont\texttt{quadForm}}, and the master coefficient {\normalfont\texttt{quadrupoleDipoleCoeff}}; and the explicit witness definitions {\normalfont\texttt{paintedBallC3}}, {\normalfont\texttt{paintedBallC5}}, {\normalfont\texttt{supportFun}}, {\normalfont\texttt{steinerPoint}}, the domain {\normalfont\texttt{unitHemisphere}}, and the polynomials {\normalfont\texttt{hemiVolPoly}}, {\normalfont\texttt{hemiMomPoly}}, and {\normalfont\texttt{hemiQuadParam}}. Table 3 lists the exported theorems of {\normalfont\texttt{Mathoverflow516065}} and their exact line locations; every exported theorem depends solely on the three standard foundational axioms {\normalfont\texttt{propext}}, {\normalfont\texttt{Classical.\allowbreak{}choice}}, and {\normalfont\texttt{Quot.\allowbreak{}sound}}.
+
+\begin{table}[htbp]
+\centering
+\caption{Correspondence between the theorems of this paper and the machine-verified declarations in {\normalfont\texttt{Mathoverflow516065.\allowbreak{}lean}}.}
+\label{tab:t3}
+\footnotesize
+\begin{tabular}{@{}llr@{}}
+\toprule
+Paper result & Lean 4 declaration & Location \\
+\midrule
+Theorem 2.1 & {\normalfont\texttt{Mathoverflow516065.\allowbreak{}parallel\_body\_and\_centroid\_shift}} & {\normalfont\texttt{\#L548}} \\
+Theorem 2.2 & {\normalfont\texttt{Mathoverflow516065.\allowbreak{}so3\_haar\_moments\_and\_newton\_shell}} & {\normalfont\texttt{\#L1809}} \\
+Theorem 2.3 & {\normalfont\texttt{Mathoverflow516065.\allowbreak{}eff\_cog\_wellposed\_force\_avg\_and\_radial}} & {\normalfont\texttt{\#L2290}} \\
+Theorem 3.1 & {\normalfont\texttt{Mathoverflow516065.\allowbreak{}universal\_quadrupole\_dipole\_asymptotic}} & {\normalfont\texttt{\#L4573}} \\
+Theorem 4.1 & {\normalfont\texttt{Mathoverflow516065.\allowbreak{}central\_attraction\_and\_sharp\_repulsion\_threshold}} & {\normalfont\texttt{\#L4749}} \\
+Theorem 5.1 & {\normalfont\texttt{Mathoverflow516065.\allowbreak{}eccentric\_painted\_ball\_phase\_transition}} & {\normalfont\texttt{\#L6140}} \\
+Theorem 6.1 & {\normalfont\texttt{Mathoverflow516065.\allowbreak{}uniform\_painted\_hemisphere\_and\_steiner\_limit}} & {\normalfont\texttt{\#L7314}} \\
+Theorem 7.1 & {\normalfont\texttt{Mathoverflow516065.\allowbreak{}mathoverflow\_516065}} & {\normalfont\texttt{\#L7727}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{BonnesenFenchel1934}
+T.~Bonnesen and W.~Fenchel, \emph{Theorie der konvexen K\"orper}, Ergebnisse der Mathematik und ihrer Grenzgebiete, vol.~3, Springer, Berlin, 1934. \url{https://doi.org/10.1007/978-3-642-47404-0}
+
+\bibitem{Edge1985}
+R.~D. Edge, \emph{Distinction between center of mass and center of gravity---Oscillation of rod-shaped satellite as an example}, Amer. J. Phys. \textbf{53} (1985), no.~10, 1002--1004. \url{https://doi.org/10.1119/1.13986}
+
+\bibitem{ElGhazal2026}
+Peter El~Ghazal, \emph{Does uniform ``spray paint'' on a convex body shift its rotationally averaged center of gravity?}, MathOverflow question 516065, October 15, 2026, \url{https://mathoverflow.net/questions/516065}; cross-posted as Mathematics Stack Exchange question 5149300, September 13, 2026, \url{https://math.stackexchange.com/questions/5149300}
+
+\bibitem{FerenceWeinberg1938}
+Michael Ference and Alvin~M. Weinberg, \emph{Center of gravity and center of mass}, Amer. J. Phys. \textbf{6} (1938), no.~2, 106. \url{https://doi.org/10.1119/1.1991277}
+
+\bibitem{Kellogg1967}
+Oliver Dimon Kellogg, \emph{Foundations of Potential Theory}, Grundlehren der mathematischen Wissenschaften, vol.~31, Springer, Berlin, 1967. \url{https://doi.org/10.1007/978-3-642-86748-4}
+
+\bibitem{Mathlib2020}
+The mathlib Community, \emph{The Lean mathematical library}, Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), ACM, New York, 2020, 367--381. \url{https://doi.org/10.1145/3372885.3373824}
+
+\bibitem{Mattila1995}
+Pertti Mattila, \emph{Geometry of Sets and Measures in Euclidean Spaces}, Cambridge Studies in Advanced Mathematics, vol.~44, Cambridge Univ. Press, Cambridge, 1995. \url{https://doi.org/10.1017/CBO9780511623813}
+
+\bibitem{Schneider1971}
+Rolf Schneider, \emph{On Steiner points of convex bodies}, Israel J. Math. \textbf{9} (1971), no.~2, 241--249. \url{https://doi.org/10.1007/BF02771589}
+
+\bibitem{Schneider2014}
+Rolf Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, 2nd expanded ed., Encyclopedia of Mathematics and its Applications, vol.~151, Cambridge Univ. Press, Cambridge, 2014. \url{https://doi.org/10.1017/CBO9781139003858}
+
+\bibitem{Synge1935}
+J.~L. Synge, \emph{Angular momentum, mass-center and the inverse square law in special relativity}, Phys. Rev. \textbf{47} (1935), no.~10, 760--767. \url{https://doi.org/10.1103/PhysRev.47.760}
+
+\end{thebibliography}
+
+\end{document}

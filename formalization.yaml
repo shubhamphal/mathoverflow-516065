@@ -1,0 +1,374 @@
+version: "v0.4"
+
+project:
+  name: "mathoverflow-516065"
+  description: >
+    Complete Lean 4 and Mathlib formalization resolving MathOverflow question 516065
+    ("Does uniform \"spray paint\" on a convex body shift its rotationally averaged center of
+    gravity?", posed by Peter El Ghazal on October 15, 2026) in the negative across both
+    inhomogeneous and uniform density regimes, together with the exact asymptotic displacement
+    law from both C_{MK} and C_{MG}. For any compactly supported integrable nonnegative density
+    rotated about a pivot c by normalized SO(3) Haar measure in the exterior Newtonian field of a
+    point mass at distance D = ||c - r_0||, we prove exact force-average invariance together with
+    the universal quadrupole-dipole asymptotic D^3 * (<C> - c) -> c_3 * e, where
+    c_3 = (9/32) * ||p||^2 - (9/20) * ||Q_c||_F^2 + (3/4) * p^T Q_c p (sharp 3/32 repulsion
+    threshold), the 3/7 paint-mass-fraction attraction-to-repulsion phase transition and critical
+    fifth-order outward shift c_5(3/7) = 108/12005 > 0 for eccentric-core painted balls (including
+    a strictly positive density >= 1 everywhere on K), and the exact Steiner polynomials, Steiner
+    point centroid limit (1/4) e_2, and strict inward shift for the uniformly coated hemisphere.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+  license: "Apache-2.0"
+
+classification:
+  arxiv:
+    - "math.MG"
+    - "math.CA"
+    - "math-ph"
+  msc2020:
+    - "70C20"
+    - "52A20"
+    - "28C10"
+    - "31B10"
+    - "52A39"
+    - "70M20"
+
+sources:
+  - title: "Quadrupole-Dipole Asymptotics and Sign Reversal of the Rotationally Averaged Center of Gravity of Parallel Convex Bodies"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/mathoverflow_516065.pdf"
+    relationship: "other"
+    note: >
+      Accompanying self-contained 20-page AMS paper (LaTeX source at
+      paper/mathoverflow_516065.tex) proving the universal quadrupole-dipole master law, the
+      sharp 3/32 repulsion threshold, the 3/7 eccentric painted-ball phase transition with
+      critical coefficient c_5(3/7) = 108/12005 > 0, the uniform painted hemisphere Steiner
+      asymptotics, and the complete negative resolution, mapping all 39 public declarations in
+      Mathoverflow516065.lean.
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Does uniform \"spray paint\" on a convex body shift its rotationally averaged center of gravity?"
+    authors:
+      - "Peter El Ghazal"
+    type: "web"
+    location: "https://mathoverflow.net/questions/516065"
+    relationship: "background"
+    note: >
+      MathOverflow question 516065 (posed October 15, 2026; cross-posted September 13, 2026 as
+      Mathematics Stack Exchange question 5149300), asking whether the SO(3) Haar average of the
+      effective center of gravity of the parallel body G = K union ((dK + B_r) \ K) rotated about
+      the original center of mass C_{MK} in an exterior Newtonian point-mass field equals C_{MK},
+      and what its displacement from C_{MK} and C_{MG} is.
+  - title: "Convex Bodies: The Brunn-Minkowski Theory"
+    authors:
+      - "Rolf Schneider"
+    type: "paper"
+    location: "https://doi.org/10.1017/CBO9781139003858"
+    relationship: "background"
+    note: >
+      Cambridge University Press, 2nd expanded ed., Encyclopedia of Mathematics and its
+      Applications, vol. 151 (2014); background on parallel convex bodies K + B_r, Steiner
+      polynomials, and support-function representations of the Steiner point.
+  - title: "On Steiner points of convex bodies"
+    authors:
+      - "Rolf Schneider"
+    type: "paper"
+    location: "https://doi.org/10.1007/BF02771589"
+    relationship: "background"
+    note: >
+      Israel Journal of Mathematics 9 (1971), no. 2, 241-249; background on the Steiner point of
+      a convex body and the thick-coat centroid convergence of parallel bodies.
+  - title: "Foundations of Potential Theory"
+    authors:
+      - "Oliver Dimon Kellogg"
+    type: "paper"
+    location: "https://doi.org/10.1007/978-3-642-86748-4"
+    relationship: "background"
+    note: >
+      Grundlehren der mathematischen Wissenschaften, vol. 31, Springer, Berlin (1967); background
+      on Newton's spherical shell theorem and exterior multipole expansions of the Newtonian
+      gravitational field.
+  - title: "Angular momentum, mass-center and the inverse square law in special relativity"
+    authors:
+      - "J. L. Synge"
+    type: "paper"
+    location: "https://doi.org/10.1103/PhysRev.47.760"
+    relationship: "background"
+    note: >
+      Physical Review 47 (1935), no. 10, 760-767; background on the distinction between center of
+      mass and effective center of gravity of an extended body in an inverse-square Newtonian
+      point-mass field.
+
+status:
+  scope: >
+    Complete proofs of all 8 exported theorems in namespace Mathoverflow516065: parallel-body
+    identity paintBody K r = minkowskiSum K (closedBall 0 r), compactness, convexity, nonempty
+    interior, coat mass, and centroid lever law (parallel_body_and_centroid_shift); normalized
+    SO(3) Haar probability measure, degree-2/3/4 isotropic moment identities, and Newton's shell
+    theorem (so3_haar_moments_and_newton_shell); effective center-of-gravity existence/uniqueness,
+    exact Haar force-average invariance, and coupling-independent radial alignment of <C> - c
+    (eff_cog_wellposed_force_avg_and_radial); the universal quadrupole-dipole asymptotic master
+    law with explicit O(D^{-4}) error bound and parallel-axis decomposition about C_{MG}
+    (universal_quadrupole_dipole_asymptotic); universal central attraction about C_{MG} iff
+    Q_c != 0 and the sharp 3/32 dipole-quadrupole repulsion threshold
+    (central_attraction_and_sharp_repulsion_threshold); the eccentric painted-ball 3/7
+    phase transition, sixth-order exact Taylor expansion, critical repulsion c_5(3/7) = 108/12005,
+    and zero-exception non-vanishing (eccentric_painted_ball_phase_transition); exact uniform
+    painted hemisphere Steiner polynomials, Steiner point limit (1/4) e_2, and strict inward
+    shift with quadratic growth -81 * pi^2 / 163840 (uniform_painted_hemisphere_and_steiner_limit);
+    and the combined negative resolution for both strictly positive density >= 1 on K and uniform
+    matching substrate/paint density (mathoverflow_516065).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Google DeepMind proving and verification pipeline"
+      tool_setup: >
+        Gemini system performing proof construction, Lean 4 formalization against Mathlib, kernel
+        and axiom verification, comparator checking, and AMS paper preparation.
+      scope: >
+        Parallel-body identity and centroid lever law, normalized SO(3) Haar isotropic moment
+        identities and Newton shell theorem, effective center-of-gravity inversion, force-average
+        invariance, and radial shift reduction, universal quadrupole-dipole asymptotic master law
+        with explicit O(D^{-4}) error bound and sharp 3/32 repulsion threshold, sixth-order
+        eccentric painted-ball expansion with 3/7 phase transition and critical repulsion
+        c_5(3/7) = 108/12005, uniform painted hemisphere Steiner polynomials and Steiner-point
+        limit, complete negative resolution in Mathoverflow516065.lean, and companion exposition
+        paper/mathoverflow_516065.tex.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: >
+    Verified statement fidelity of all 31 public definitions (paintBody, paintDensity,
+    centerOfMass, newtonField, rotatedForce, IsEffCenterOfGravity, effCenterOfGravity,
+    avgCenterOfGravity, quadrupoleDipoleCoeff, steinerPoint, and unitHemisphere) and all 8
+    exported theorems against MathOverflow question 516065, checked zero-sorry and
+    standard-axiom-only compilation under mathlibStandardSet linters at default heartbeat budget,
+    verified Challenge.lean against Solution.lean with comparator, and checked declaration and
+    proof alignment with paper/mathoverflow_516065.tex.
+
+dependencies:
+  lean: "leanprover/lean4:v4.35.0-rc2"
+  mathlib: "v4.35.0-rc2"
+
+entrypoints:
+  - path: "Mathoverflow516065.lean"
+    description: >
+      Self-contained definitions and complete proofs of the universal quadrupole-dipole master
+      law, sharp 3/32 repulsion threshold, eccentric painted-ball 3/7 phase transition and
+      critical c_5(3/7) = 108/12005 repulsion, uniform painted hemisphere Steiner asymptotics,
+      and complete negative resolution of MathOverflow question 516065.
+
+alignment:
+  definitions:
+    - source: "Section 1.1"
+      lean: "Mathoverflow516065.Vec3"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Euclidean 3-space R^3 represented as EuclideanSpace R (Fin 3)."
+    - source: "Section 1.1"
+      lean: "Mathoverflow516065.SO3"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Special orthogonal rotation group SO(3) on R^3 as a compact subgroup of Matrix (Fin 3) (Fin 3) R."
+    - source: "Section 1.1"
+      lean: "Mathoverflow516065.rotVec"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Standard orthogonal action g * v of g in SO(3) on v in Vec3."
+    - source: "Section 1.1"
+      lean: "Mathoverflow516065.minkowskiSum"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Minkowski sum A + B = {y + z | y in A, z in B} of subsets of Vec3."
+    - source: "Section 1.1, Eq. (1)"
+      lean: "Mathoverflow516065.paintBody"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Spray-painted body G = K union ((frontier K + closedBall 0 r) \\ K)."
+    - source: "Section 1.1, Eq. (2)"
+      lean: "Mathoverflow516065.paintDensity"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Combined mass density rho_G extending substrate density rho_K by constant rho_p on G \\ K."
+    - source: "Section 1.1"
+      lean: "Mathoverflow516065.totalMass"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Total Lebesgue mass M(rho) = integral rho(x) dx on Vec3."
+    - source: "Section 1.1"
+      lean: "Mathoverflow516065.centerOfMass"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Center of mass M(rho)^{-1} * integral rho(x) x dx of a mass density rho."
+    - source: "Section 1.1"
+      lean: "Mathoverflow516065.setCentroid"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Uniform geometric centroid vol(S)^{-1} * integral_S x dx of a subset S of Vec3."
+    - source: "Section 1.1, Eq. (3)"
+      lean: "Mathoverflow516065.newtonField"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Newtonian gravitational acceleration field g(x) = -(G_N M_ext / ||x - r_0||^3) (x - r_0)."
+    - source: "Section 1.1, Eq. (7)"
+      lean: "Mathoverflow516065.newtonFieldInv"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Explicit algebraic inverse g^{-1}(w) = r_0 - (G_N M_ext)^{1/2} ||w||^{-3/2} w on R^3 \\ {0}."
+    - source: "Section 1.1"
+      lean: "Mathoverflow516065.rotatedDensity"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Rigidly rotated mass density rho(g^{-1}(x - c) + c) about pivot c for g in SO(3)."
+    - source: "Section 1.1, Eq. (4)"
+      lean: "Mathoverflow516065.rotatedForce"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Total Newtonian gravitational force F_rho(g; c, r_0) on the density rotated by g about c."
+    - source: "Section 1.1, Eq. (5)"
+      lean: "Mathoverflow516065.IsEffCenterOfGravity"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Predicate asserting p != r_0 and F_rho(g; c, r_0) = M(rho) * g(p)."
+    - source: "Section 1.1, Eq. (5)"
+      lean: "Mathoverflow516065.effCenterOfGravity"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Effective center of gravity C_rho(g; c, r_0) = g^{-1}(M(rho)^{-1} F_rho(g; c, r_0))."
+    - source: "Section 1.1, Eq. (6)"
+      lean: "Mathoverflow516065.avgCenterOfGravity"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Normalized SO(3) Haar average <C_rho>_{c, r_0} = integral_{SO(3)} C_rho(g; c, r_0) dmu(g)."
+    - source: "Section 1.2"
+      lean: "Mathoverflow516065.outwardUnit"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Outward radial unit vector e = ||c - r_0||^{-1} (c - r_0) directed from source r_0 to pivot c."
+    - source: "Section 1.2, Eq. (10)"
+      lean: "Mathoverflow516065.radialShift"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Signed radial shift Delta(rho, c, r_0) = <<C_rho>_{c, r_0} - c, e> along outwardUnit c r_0."
+    - source: "Section 1.3, Eq. (12)"
+      lean: "Mathoverflow516065.quadrupoleTensor"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Mass-normalized traceless symmetric quadrupole tensor Q(rho, c)_{ij} about pivot c."
+    - source: "Section 1.3, Eq. (14)"
+      lean: "Mathoverflow516065.centralQuadrupole"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Intrinsic central traceless quadrupole tensor Q_c(rho) = Q(rho, centerOfMass rho)."
+    - source: "Section 1.3"
+      lean: "Mathoverflow516065.frobNormSq"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Squared Frobenius norm sum_{i, j} A_{ij}^2 of a 3 x 3 real matrix A."
+    - source: "Section 1.3"
+      lean: "Mathoverflow516065.quadForm"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Quadratic form v^T A v = sum_{i, j} v_i A_{ij} v_j of a 3 x 3 real matrix A on Vec3."
+    - source: "Section 1.3, Eq. (14)"
+      lean: "Mathoverflow516065.quadrupoleDipoleCoeff"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Universal O(D^{-3}) shift coefficient c_3(rho, c) = (9/32) ||p||^4 - (9/20) ||Q_c||_F^2 + (3/4) p^T Q_c p."
+    - source: "Section 1.3, Eq. (16)"
+      lean: "Mathoverflow516065.paintedBallC3"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Reduced third-order coefficient gamma_3(t) = (3/40) t^2 (1 - t) (7 t - 3) for eccentric painted balls."
+    - source: "Section 1.3, Eq. (17)"
+      lean: "Mathoverflow516065.paintedBallC5"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Reduced fifth-order coefficient gamma_5(t) = -(3/7) t^2 + (855/280) t^3 - (1897/280) t^4 + (1701/280) t^5 - (539/280) t^6."
+    - source: "Section 6, Eq. (52)"
+      lean: "Mathoverflow516065.supportFun"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Convex support function h_K(u) = sup_{x in K} <x, u> on Vec3."
+    - source: "Section 6, Eq. (52)"
+      lean: "Mathoverflow516065.steinerPoint"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Steiner point s(K) = (3 / (4 pi)) integral_{S^2} h_K(u) u dsigma(u) expressed as a unit-ball average."
+    - source: "Section 1.3, Eq. (19)"
+      lean: "Mathoverflow516065.unitHemisphere"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Compact convex upper unit hemisphere {x in R^3 | ||x|| <= 1 and x_2 >= 0}."
+    - source: "Section 1.3, Eq. (20)"
+      lean: "Mathoverflow516065.hemiVolPoly"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Reduced Steiner volume polynomial V(r) = 2/3 + (3/2) r + (2 + pi/2) r^2 + (4/3) r^3 with vol(G_r) = pi V(r)."
+    - source: "Section 1.3, Eq. (21)"
+      lean: "Mathoverflow516065.hemiMomPoly"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Reduced vertical first-moment polynomial M_z(r) = 1/4 + (1/2) r + (1/2 + pi/8) r^2 + (1/3) r^3."
+    - source: "Section 1.3, Eq. (22)"
+      lean: "Mathoverflow516065.hemiQuadParam"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Exact closed-form central quadrupole diagonal parameter q_c(r) = Q_c(rho_{G_r})_{22} of G_r."
+  statements:
+    - source: "Theorem 2.1"
+      lean: "Mathoverflow516065.parallel_body_and_centroid_shift"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Parallel-body equivalence paintBody K r = K + B_r, compactness, convexity, nonempty interior, paint mass, and centroid lever law."
+    - source: "Theorem 2.2"
+      lean: "Mathoverflow516065.so3_haar_moments_and_newton_shell"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Normalized SO(3) Haar radial reduction, exact degree-2/3/4 isotropic moments, and exterior/interior Newton shell theorem."
+    - source: "Theorem 2.3"
+      lean: "Mathoverflow516065.eff_cog_wellposed_force_avg_and_radial"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Algebraic inversion of newtonField, existence and uniqueness of C_rho(g), exact Haar force-average invariance, and coupling-independent radial shift."
+    - source: "Theorem 3.1"
+      lean: "Mathoverflow516065.universal_quadrupole_dipole_asymptotic"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Universal quadrupole-dipole master law with explicit O(D^{-4}) bound, parallel-axis identity, and exact D^3 limit of <C_rho> - c."
+    - source: "Theorem 4.1"
+      lean: "Mathoverflow516065.central_attraction_and_sharp_repulsion_threshold"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Universal central attraction about C_{MG} iff Q_c != 0, universal attraction for ||p||^4 <= (3/32) ||Q_c||_F^2, and tightness of 3/32."
+    - source: "Theorem 5.1"
+      lean: "Mathoverflow516065.eccentric_painted_ball_phase_transition"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Eccentric-core painted-ball sixth-order expansion, 3/7 attraction-to-repulsion transition, critical c_5(3/7) = 108/12005 > 0, and zero exceptions."
+    - source: "Theorem 6.1"
+      lean: "Mathoverflow516065.uniform_painted_hemisphere_and_steiner_limit"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Uniform painted hemisphere Steiner polynomials, monotone drift to Steiner point (1/4) e_2, strict inward shift, and -81 pi^2 / 163840 quadratic growth."
+    - source: "Theorem 7.1"
+      lean: "Mathoverflow516065.mathoverflow_516065"
+      module: "Mathoverflow516065"
+      status: "exact"
+      note: "Complete negative resolution of MathOverflow 516065 for strictly positive density >= 1 everywhere on K and for uniform matching paint density."

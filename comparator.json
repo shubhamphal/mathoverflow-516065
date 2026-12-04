@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow516065.parallel_body_and_centroid_shift",
+    "Mathoverflow516065.so3_haar_moments_and_newton_shell",
+    "Mathoverflow516065.eff_cog_wellposed_force_avg_and_radial",
+    "Mathoverflow516065.universal_quadrupole_dipole_asymptotic",
+    "Mathoverflow516065.central_attraction_and_sharp_repulsion_threshold",
+    "Mathoverflow516065.eccentric_painted_ball_phase_transition",
+    "Mathoverflow516065.uniform_painted_hemisphere_and_steiner_limit",
+    "Mathoverflow516065.mathoverflow_516065"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
